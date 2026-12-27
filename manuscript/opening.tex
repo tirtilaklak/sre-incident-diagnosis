@@ -1,0 +1,22 @@
+\section{Introduction}
+Without added noise, Codex with GPT-5.4 passed the mitigation check 16 times on the 13 problems that \citet{clark} classify as new. Six of those attempts also passed diagnosis. Each of two hotel application problems had three attempts, and all six passed both checks. That leaves ten passing mitigations on the other eleven problems. Every one of those ten came with a failed diagnosis.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Codex, no added noise & Attempts & Both pass & Mitigation only & Mitigation passes\\
+\midrule
+Two image faults & 6 & 6 & 0 & 6\\
+Other eleven & 33 & 0 & 10 & 10\\
+\midrule
+All thirteen & 39 & 6 & 10 & 16\\
+\bottomrule
+\end{tabular*}
+\caption{One configuration with an exact allocation. Mitigation only means the submitted diagnosis failed. The first two rows follow from \pap{8}{Table 4} and \pap{24}{Figure 7} of \citet{clark}.}
+\label{tab:start}
+\end{table}
+
+A team evaluating an incident responder may want to know how much confidence a passing mitigation warrants in the diagnosis it will hand to the next engineer. Table~\ref{tab:start} shows why the choice of problems matters even for a fixed agent. For other configurations the published figures leave several allocations possible. We ask whether any of them could erase the difference between these two problems and the rest.
+
+We combine the evidence across eight configurations and examine the code that grades the two image faults. A later public submission supplies a different kind of evidence. Its tool records let us compare the first visible attempt to change a workload with the recorded diagnosis.

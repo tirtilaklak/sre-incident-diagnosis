@@ -1,0 +1,31 @@
+\section{What to ask before increasing exposure}
+A diagnosis has practical value when it predicts how the service will behave under a change the operator is considering. In the Google Home incident described by \citet{mace}, user reports subsided after the team raised a quota. When the release reached all users, traffic hit the limits again. The next example isolates one possible reason why present health could be a poor guide to the next step. It is a constructed example, separate from that incident and from SREGym.
+
+\subsection{A checkout service with two possible causes}
+Consider one-second intervals. A service accepts at most 80 requests per second and already handles 40. It rejects any excess. A new group places 20 distinct orders per second. Offered load reaches 100, so 20 requests per second fail. The incident lead pauses the new group and observes 40 accepted requests with no rejections.
+
+In one explanation a one-time backlog added 40 requests during the launch. In the other, the new client sends two redundant retries per order. Both explanations fit the initial overload and the quiet interval. A fresh group of 20 orders per second would bring the total to 60 in the first case and 100 in the second (Figure~\ref{fig:traffic}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.097cm,y=.7cm,font=\small]
+\foreach \y/\n/\x/\c in {4/Initial overload/100/ink,3/After pause/40/ink,2/Next group with cleared backlog/60/sea,1/Next group with retries/100/rust}{
+ \node[anchor=east] at (-1.4,\y){\n};
+ \fill[\c] (0,\y-.22) rectangle (\x,\y+.22);
+ \node[anchor=west] at (\x+.7,\y){\x};
+}
+\draw[ink,thick,densely dashed] (80,.5) -- (80,4.43);
+\draw[white,thick,densely dashed] (80,.78) -- (80,1.22);
+\draw[white,thick,densely dashed] (80,3.78) -- (80,4.22);
+\node[anchor=south,text=ink] at (80,4.45){Capacity 80};
+\end{tikzpicture}
+\caption{Offered requests per second in a hypothetical checkout. The first two observations coincide under both causes. The last two bars are alternative forecasts for the same rollout step.}
+\label{fig:traffic}
+\end{figure}
+
+\subsection{A stopping rule for the next group}
+Before admitting the next group, measure requests per distinct order in a controlled replay and compare the implied demand with service capacity. Hold the rollout if the replay produces duplicate orders or if the added traffic would exceed capacity. A retry can consume capacity even when the service prevents duplicate orders.
+
+Count the attempts associated with each order identifier before the service discards duplicates. If each new order induces \(a\) attempts, the next group fits only if \(40+20a\leq80\), or \(a\leq2\). A check of unique orders alone could miss \(a=3\). The calculation assumes stable background load and a hard capacity limit. A real decision also requires a margin for variation in demand.
+
+The example deliberately withholds order identifiers during the first interval. If the original logs already linked each retry to a new order, the engineer could estimate the extra demand from those records before paying for another replay. An apparent need for a new test can disappear once the right unit is available.

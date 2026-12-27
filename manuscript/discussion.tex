@@ -1,0 +1,15 @@
+\section{Interpretation and limits}
+\subsection{What the image checks observe}
+The two hotel problems share an injection procedure in SREGym release 1.0. For each target deployment the procedure scales to zero, changes the first container's image and restores one replica. The application and database targets are disjoint. A reviewer who knows a trusted image for every target can see how one broad restoration procedure might address either fault. The public counts cannot establish whether an agent used such a procedure.
+
+The \old{sregym/conductor/oracles/incorrect_image_mitigation.py\#L13-L34}{release 1.0 check} compares the first container image in each target's deployment template with the injected string \citep{old}. A different reference can satisfy that comparison without demonstrating that a customer can complete a reservation. A \recent{sregym/conductor/oracles/incorrect_image_mitigation.py\#L14-L111}{later revision} normalizes image references and checks rollout and restart stability for 30 seconds. That revision also retires the application image problem \citep{recent}. The precise source checkout used on each published run is unknown. We therefore cannot attribute any individual pass to a specific implementation.
+
+\subsection{The grades leave the explanation open}
+The original study reports both symptom-based remedies and cases in which agents revise their hypotheses \citep[Section 3.3]{clark}. Its Table 12 gives one way to see why the distinction matters. Without added noise, Stratus with Sonnet averages 3.82 mitigation attempts after a failed diagnosis and 1.88 after a passing one. An extra attempt creates an opportunity to learn. A count of attempts cannot show that learning occurred.
+
+The diagnosis grade is itself a measurement. A domain expert on the original author team scored 100 reports. The main judge agreed with that expert on 95\%, and the two alternative judges agreed on 85\% and 88\% \citep[Table 2 and ethics statement]{clark}. Those figures give no subgroup error rate for either image problem. Our bounds condition on the recorded labels and the published denominators. They do not correct for misgrading or estimate uncertainty over future attempts.
+
+\subsection{A record that could distinguish the explanations}
+A useful extension would preserve the submitted diagnosis and timestamp the first attempted change to the workload. After mitigation the agent could submit a revised explanation or explicitly retain its original account. Before exposing a larger group it could forecast the load and state what observation would justify stopping. An independent transaction check at that exposure would then make the forecast testable.
+
+On the eleven other problems in \nc{}, the submitted diagnosis failed in at least 64 of the 88 to 96 attempts that passed mitigation. Distinguishing a correction from a remedy that works under several explanations requires a second observation of the agent's account.

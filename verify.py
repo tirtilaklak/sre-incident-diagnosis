@@ -18,7 +18,7 @@ def integrity(root):
 def run(root,*args,output=None):
     subprocess.run([sys.executable,'-B',*args],cwd=root,check=True,stdout=output)
 def offline(root):
-    for cmd in [('recount/recount.py','--check'),('bounds/analyze.py',),('bounds/check_split.py',),('decision/replay.py',)]:
+    for cmd in [('manuscript/check-labels.py',),('recount/recount.py','--check'),('bounds/analyze.py',),('bounds/check_split.py',),('decision/replay.py',)]:
         run(root,*cmd)
     for folder in ['recount','bounds','decision','benchmark','oracles','later']:
         run(root,'-m','unittest','discover','-s',folder)

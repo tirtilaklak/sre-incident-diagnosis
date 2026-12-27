@@ -6,6 +6,10 @@ An agent reports a cause. Its answer fails the diagnosis check. Later the mitiga
 
 The public results answer a narrower question. We can bound where those outcomes occurred, even without the original trial records.
 
+[Research page and draft PDF](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [Manuscript and sensitivity check](manuscript/) · [Interactive exercise](https://sciencetostartup.com/research/sre-incident-diagnosis/demo/) · [The next twenty customers](https://musaeminozdem.com/writing/the-next-twenty-customers)
+
+The ten-page paper is an AI-derived draft for author review. It adds an exact sensitivity check and an example of how to decide whether a rollout can resume. The original analysis remains available at [v0.1.0](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.1.0).
+
 ## Two problems change the picture
 
 Of the 13 problems that [SREGym v4, Table 4](https://arxiv.org/pdf/2605.07161v4#page=8) calls new, two hotel problems use the same image-changing operation in [release 1.0](https://github.com/SREGym/SREGym/releases/tag/1.0). Together they account for **39 of the 63 attempts that passed both stages**. These problems were selected after seeing the results.

@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz,tabularx}
+\usepackage[authoryear,round]{natbib}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\definecolor{ink}{HTML}{19374D}
+\definecolor{sea}{HTML}{08756C}
+\definecolor{rust}{HTML}{AD501C}
+\definecolor{linkblue}{HTML}{164992}
+\usepackage[colorlinks=true,linkcolor=linkblue,urlcolor=linkblue,citecolor=linkblue,
+pdftitle={What a Mitigation Pass Tells Us About Diagnosis},pdfauthor={Musa Emin Ozdem},
+pdfsubject={Sharp bounds from the published SREGym results},
+pdfkeywords={incident diagnosis, site reliability engineering, SREGym, partial identification, AI agents}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\bibsep}{5pt}
+\setlength{\parindent}{1.35em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\renewcommand{\topfraction}{0.87}
+\renewcommand{\bottomfraction}{0.78}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.70}
+\newcommand{\sregym}{SREGym}
+\newcommand{\nc}{\textit{New}}
+\newcommand{\art}[2]{\href{https://github.com/tirtilaklak/sre-incident-diagnosis/blob/27db2a068aac2396a0875d8192720ce07300222a/#1}{#2}}
+\newcommand{\old}[2]{\href{https://github.com/SREGym/SREGym/blob/8e993d4020eb611d13e1e1f254bb837714792316/#1}{#2}}
+\newcommand{\recent}[2]{\href{https://github.com/SREGym/SREGym/blob/de01eed56e5d1bd5dcc65445f971f1ba9c8e0c97/#1}{#2}}
+\newcommand{\pap}[2]{\href{https://arxiv.org/pdf/2605.07161v4\#page=#1}{#2}}
+\newcommand{\om}{\ensuremath{M{-}J}}
+\title{\vspace{-3em}What a Mitigation Pass Tells Us About Diagnosis\\[4pt]
+\large Sharp bounds from the published SREGym results}
+\author{Musa Emin Ozdem\\[-1pt]\normalsize ScienceToStartup\quad
+\href{https://orcid.org/0009-0002-9130-9101}{\small ORCID 0009-0002-9130-9101}}
+\date{\normalsize 27 December 2026\quad $\cdot$\quad AI-derived working draft for author review, version 1}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\input{opening}
+\clearpage
+\input{data}
+\clearpage
+\input{proof}
+\clearpage
+\input{faults}
+\clearpage
+\input{results}
+\clearpage
+\input{sensitivity}
+\clearpage
+\input{timing}
+\clearpage
+\input{operations}
+\clearpage
+\input{discussion}
+\clearpage
+\input{replication}
+\end{document}

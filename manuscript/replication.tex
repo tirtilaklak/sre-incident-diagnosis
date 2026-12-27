@@ -1,0 +1,43 @@
+\section*{Data and reproducibility}
+The \href{https://github.com/tirtilaklak/sre-incident-diagnosis/tree/27db2a068aac2396a0875d8192720ce07300222a}{replication repository} at revision \texttt{27db2a0} contains the transcribed rates and all derived counts \citep{ozdem}. Run \texttt{python3 -B verify.py} at its root for offline checks. Add \texttt{-{}-sources} to fetch the pinned evidence and recheck the figures and archives. The source checks require Poppler and Pillow. They do not execute the benchmark.
+
+One script samples the native heatmap images. A second script uses rendered PDF pages and word coordinates. Both match the \href{https://github.com/SREGym/SREGym-website/blob/3e1bc26527af5c67a0fc23f74931336043c55b05/public/data/sregym-0508-problems.csv}{90-problem roster} and give the same 720 cell counts. The 24 stratum totals agree with Table 4. Fifteen of 16 reconstructed conditional rates agree with Table 5 at three decimal places. Clean Claude Code gives \(164/196=0.836735\), rounding to 0.837 where the paper prints 0.836. This discrepancy is unresolved. The subset bounds use Table 4 and Figures 7--8.
+
+The \art{bounds/results/image_split.csv}{configuration bounds} and \art{bounds/results/all_pairs.csv}{all 78 pairs} give counts by subset. Two \art{bounds/results/feasible_examples_not_trials.csv}{constructed allocations} demonstrate that the endpoints are attainable. They contain no observed trial histories. For the later submission, the \art{later/cases.csv}{five case records} report step indices. The \art{later/method.md}{coding rules} distinguish attempted changes from probes and explain the clarifications made after inspecting the traces.
+
+\paragraph{Use of AI.} OpenAI Codex and parallel AI agents extracted the public measurements and developed the bounds. They inspected the source code and later trajectories, implemented the checks and drafted the manuscript and figures. ChatGPT and Claude critiqued the initial proposal. Both extraction methods use the same published figures. Neither constitutes an independent human replication. This study reports no new agent trials.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem[Chen et~al.(2026)]{chen}
+Chen, D., Yu, G., and Chen, P. (2026).
+\href{https://arxiv.org/abs/2611.06099v1}{SWEOps-Bench: Evaluating Agents for End-to-End Resolution of Software-Induced Cloud Incidents}. arXiv:2611.06099v1, Figure 7b.
+
+\bibitem[Clark et~al.(2026)]{clark}
+Clark, J., Su, Y., Pial, S.~M.~R., Tian, Y., Gniedziejko, L., Jacobsen, H.-A., Chen, Y., and Xu, T. (2026).
+\href{https://arxiv.org/abs/2605.07161v4}{\mbox{SREGym}: A Live Benchmark for AI SRE Agents with High-Fidelity Failure Scenarios}. arXiv:2605.07161v4, Tables 2--5 and 12, Figures 7--8.
+
+\bibitem[Duncan and Davis(1953)]{duncan}
+Duncan, O.~D. and Davis, B. (1953).
+\href{https://doi.org/10.2307/2088122}{An Alternative to Ecological Correlation}.
+\emph{American Sociological Review}, 18(6), 665--666.
+
+\bibitem[Mace et~al.(2018)]{mace}
+Mace, J., Oertel, J., Thorne, S., and Chakrabarti, A., with Ma, J. and Yang, J. (2018).
+\href{https://sre.google/workbook/incident-response/}{Incident Response}. In \emph{The Site Reliability Workbook}, chapter 9. O'Reilly Media.
+
+\bibitem[MeldHQ(2026)]{meld}
+MeldHQ (2026). \href{https://github.com/SREGym/SREGym/issues/1298}{MeldHQ MCP with Claude Code, Claude Sonnet 5.5}. SREGym submission 1298. Results and trajectories, 85 problems and 255 attempts.
+
+\bibitem[Ozdem(2026)]{ozdem}
+Ozdem, M.~E. (2026).
+\href{https://github.com/tirtilaklak/sre-incident-diagnosis/tree/27db2a068aac2396a0875d8192720ce07300222a}{SRE and incident diagnosis. Bounds on SREGym mitigation outcomes}. Replication software and derived data, version 0.1.0.
+
+\bibitem[SREGym(2026a)]{old}
+SREGym (2026a). \old{sregym/conductor/problems/registry.py}{Problem registry} and \old{sregym/generators/fault/inject_app.py\#L357-L372}{image injection procedure}. Release 1.0, revision \texttt{8e993d4}.
+
+\bibitem[SREGym(2026b)]{recent}
+SREGym (2026b). \recent{sregym/conductor/problems/registry.py\#L361-L388}{Retired problems} and \recent{sregym/conductor/oracles/incorrect_image_mitigation.py}{image mitigation check}. Revision \texttt{de01eed}.
+\end{thebibliography}
+\endgroup

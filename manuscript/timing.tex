@@ -1,0 +1,29 @@
+\section{When the agent first attempted a change}
+A later submission to the SREGym leaderboard includes tool records for 255 attempts by MeldHQ MCP with Claude Code and Sonnet 5.5 \citep{meld}. It covers 85 problems with no added noise. The cohort and system differ from those in Table~\ref{tab:counts}. We use this archive to examine submission order. The archive cannot supply the original study's missing allocations.
+
+\subsection{Linkage and missing outcomes}
+We joined the results to the trajectories by problem identifier and attempt. All 85 problems have three records. Each of 252 recorded diagnoses matches an explicit request and a linked response. We resolved shell quoting when checking the submission text. Fifteen attempts lack a mitigation verdict, including three with neither grade. Of 240 complete records, 228 pass both checks, seven pass diagnosis alone and five pass mitigation alone.
+
+We examined these last five traces for a workload change attempted before the first submission request. A request can precede the submission recorded by the benchmark. We counted apparent changes in tool arguments and classified temporary diagnostic pods separately. This distinction emerged during inspection. A command can fail, and some effects can be invisible in a tool log.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Problem & Run & Prior write & First request & Diagnosis & Mitigation\\
+\midrule
+Retry storm & 2 & 8 & 9 & 22 & 22\\
+Retry storm & 3 & 13 & 16 & 16 & 29\\
+Kafka queue & 1 & --- & 11 & 15 & 15\\
+Operator image & 1 & --- & 12 & 12 & 18\\
+Nested SQL select & 2 & --- & 9 & 10 & 23\\
+\bottomrule
+\end{tabular*}
+\caption{Tool-step indices in the five cases with a failed diagnosis and passing mitigation. A dash means no workload write was identified before the first request. Diagnosis and mitigation columns give recorded submission steps. The indices are local to each attempt.}
+\label{tab:timing}
+\end{table}
+
+\subsection{Two attempts on one problem}
+On the second retry-storm attempt, the agent tried to change the workload at step 8. Its first submission request came at step 9. The recorded diagnosis and mitigation both occurred at step 22. On the third attempt a write at step 13 preceded the diagnosis at step 16. Another write at step 22 preceded the mitigation at step 29. A rule counting only changes after diagnosis would miss the first intervention attempt in both cases.
+
+Including temporary probes raises the number with prior activity of this kind from two to four. All five mitigation submissions have empty solution fields. Three traces contain a recovery-tool response after the last observed workload write. None supplies a separately captured post-repair state. The records leave open when, if ever, the agent changed its explanation.
