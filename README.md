@@ -6,9 +6,9 @@ An agent reports a cause. Its answer fails the diagnosis check. Later the mitiga
 
 The public results answer a narrower question. We can bound where those outcomes occurred, even without the original trial records.
 
-[Research page and draft PDF](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [Manuscript and sensitivity check](manuscript/) · [Interactive exercise](https://sciencetostartup.com/research/sre-incident-diagnosis/demo/) · [The next twenty customers](https://musaeminozdem.com/writing/the-next-twenty-customers)
+[Working paper on Zenodo](https://doi.org/10.5281/zenodo.25697234) · [Research page and PDF](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [Manuscript and sensitivity check](manuscript/) · [Interactive exercise](https://sciencetostartup.com/research/sre-incident-diagnosis/demo/) · [The next twenty customers](https://musaeminozdem.com/writing/the-next-twenty-customers)
 
-The ten-page paper is an AI-derived draft for author review. It adds an exact sensitivity check and an example of how to decide whether a rollout can resume. The original analysis remains available at [v0.1.0](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.1.0).
+Musa Emin Ozdem reviewed the ten-page working paper. Zenodo hosts version 1.0. The paper has not been peer reviewed. It adds an exact sensitivity check and an example of how to decide whether a rollout can resume. The original analysis remains available at [v0.1.0](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.1.0).
 
 ## Two problems change the picture
 
@@ -59,6 +59,6 @@ If you operate a test cluster, try to break the equality in the [checkout exampl
 
 ## Status and attribution
 
-An exploratory, AI-assisted secondary analysis. Codex and parallel AI reviewers extracted the public inputs, developed the bounds, examined code and trajectories, generated software and drafted explanations. The two readers check one source. No independent human replication, peer review, upstream acceptance, deployment safety claim or new agent evaluation is implied.
+This is an exploratory, AI-assisted secondary analysis. OpenAI Codex and parallel AI agents extracted the public inputs, developed the bounds, examined code and trajectories, generated software and drafted explanations. Page 10 describes the use of AI. Both extraction methods use the same published figures. There has been no independent human replication or new agent evaluation. These results do not establish deployment safety or imply upstream acceptance.
 
-The original SREGym results belong to [Clark and colleagues](https://arxiv.org/abs/2605.07161v4). The later submission is credited separately above. This repository includes derived tables, source references, teaching examples and software. It omits the source PDFs, live incident logs, raw trajectories and credentials. Please credit the [software](CITATION.cff) and the underlying sources, recording the commit used.
+The original SREGym results belong to [Clark and colleagues](https://arxiv.org/abs/2605.07161v4). The later submission is credited separately above. This repository includes derived tables, source references, teaching examples and software. It omits the source PDFs, live incident logs, raw trajectories and credentials. Cite the [working paper](https://doi.org/10.5281/zenodo.25697234) using [BibTeX](manuscript/citation.bib) or [CITATION.cff](CITATION.cff). If you use the software, record the commit and credit the underlying sources.
