@@ -10,7 +10,7 @@ The [first code snapshot](https://github.com/tirtilaklak/sre-incident-diagnosis/
 
 Run `python3 -B check-labels.py` from this directory. The script compares an exact fraction with every relevant combination of grade changes for each feasible allocation. The expected minima are 30, 29, 29, 29, 28, 28, 27, 27 and 27. It needs only Python 3.9 or newer.
 
-To build the paper, install Tectonic and Poppler. From a writable copy of this directory run `sh build.sh`. Tectonic may download TeX dependencies on first use. Build timestamps and tool versions can change the PDF checksum. The distributed draft has SHA-256 `0ab7cb33218ab7e06061c1890c0e4b85d59e92e15291f612654157a8c682348e`.
+To build the paper, install Tectonic and Poppler. From a writable copy of this directory run `sh build.sh`. Tectonic may download TeX dependencies on first use. Build timestamps and tool versions can change the PDF checksum. The distributed draft has SHA-256 `2d7fc2a13a85134a30bcb77b320fb55f25a915c87314bcf2bbae8589a8947b6d`.
 
 ## Research status
 
