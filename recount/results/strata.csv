@@ -1,0 +1,5 @@
+group,n,D,M,joint,D_only,M_only,neither,pooled_gap_share_M_pct,min_config_gap_share_M_pct,max_config_gap_share_M_pct,pooled_margin_floor,floor_summed_over_configs,floor_summed_over_configs_and_groups,min_distinct_problems,max_distinct_problems
+Ported,816,505,536,393,112,143,168,26.6791,13.2353,44.0000,31,44,44,8,34
+Similar,1032,636,677,522,114,155,241,22.8951,10.2273,31.3253,41,62,62,10,43
+New,312,90,135,63,27,72,150,53.3333,20.0000,69.5652,45,46,46,6,13
+All,2160,1231,1348,978,253,370,559,27.4481,16.2791,36.2832,117,134,152,24,90

@@ -1,0 +1,769 @@
+{
+  "sregym": {
+    "url": "https://arxiv.org/pdf/2605.07161v4",
+    "retrieved_utc": "2026-12-27T17:26:55+00:00",
+    "response_sha256": "3e99f9eb63ffac4580734f29042b2993c47183a78c2e7da5c9e6343f36f0f8b3",
+    "rows": [
+      {
+        "agent": "Stratus",
+        "model": "Claude Sonnet 4.6",
+        "noise": false,
+        "table3": [
+          "61.5",
+          "78.5",
+          "54.8"
+        ],
+        "table4": [
+          [
+            "70.6",
+            "83.3",
+            "63.7"
+          ],
+          [
+            "62.8",
+            "80.6",
+            "58.9"
+          ],
+          [
+            "33.3",
+            "59.0",
+            "17.9"
+          ]
+        ],
+        "table5": [
+          "0.892",
+          "0.615"
+        ],
+        "table12": [
+          "1.88",
+          "3.82",
+          "17.3",
+          "66.2"
+        ]
+      },
+      {
+        "agent": "Stratus",
+        "model": "Claude Sonnet 4.6",
+        "noise": true,
+        "table3": [
+          "51.5",
+          "61.1",
+          "39.6"
+        ],
+        "table4": [
+          [
+            "58.8",
+            "68.6",
+            "45.1"
+          ],
+          [
+            "55.0",
+            "64.3",
+            "44.2"
+          ],
+          [
+            "20.5",
+            "30.8",
+            "10.3"
+          ]
+        ],
+        "table5": [
+          "0.770",
+          "0.443"
+        ],
+        "table12": [
+          "1.55",
+          "1.61",
+          "13.2",
+          "21.6"
+        ]
+      },
+      {
+        "agent": "Stratus",
+        "model": "Kimi K2.5",
+        "noise": false,
+        "table3": [
+          "40.4",
+          "40.4",
+          "27.4"
+        ],
+        "table4": [
+          [
+            "42.2",
+            "46.1",
+            "27.5"
+          ],
+          [
+            "46.5",
+            "44.2",
+            "32.6"
+          ],
+          [
+            "15.4",
+            "12.8",
+            "10.3"
+          ]
+        ],
+        "table5": [
+          "0.679",
+          "0.217"
+        ],
+        "table12": [
+          "1.79",
+          "1.90",
+          "19.3",
+          "26.4"
+        ]
+      },
+      {
+        "agent": "Stratus",
+        "model": "Kimi K2.5",
+        "noise": true,
+        "table3": [
+          "38.1",
+          "41.9",
+          "26.7"
+        ],
+        "table4": [
+          [
+            "39.2",
+            "49.0",
+            "27.5"
+          ],
+          [
+            "43.4",
+            "41.9",
+            "30.2"
+          ],
+          [
+            "17.9",
+            "23.1",
+            "12.8"
+          ]
+        ],
+        "table5": [
+          "0.699",
+          "0.246"
+        ],
+        "table12": [
+          "1.56",
+          "1.51",
+          "16.4",
+          "21.2"
+        ]
+      },
+      {
+        "agent": "Claude Code",
+        "model": "Claude Sonnet 4.6",
+        "noise": false,
+        "table3": [
+          "72.6",
+          "75.6",
+          "60.7"
+        ],
+        "table4": [
+          [
+            "74.5",
+            "71.6",
+            "60.8"
+          ],
+          [
+            "81.4",
+            "79.1",
+            "70.5"
+          ],
+          [
+            "38.5",
+            "74.4",
+            "28.2"
+          ]
+        ],
+        "table5": [
+          "0.836",
+          "0.541"
+        ],
+        "table12": null
+      },
+      {
+        "agent": "Claude Code",
+        "model": "Claude Sonnet 4.6",
+        "noise": true,
+        "table3": [
+          "62.6",
+          "76.3",
+          "53.7"
+        ],
+        "table4": [
+          [
+            "66.7",
+            "73.5",
+            "52.0"
+          ],
+          [
+            "62.8",
+            "78.3",
+            "56.6"
+          ],
+          [
+            "51.3",
+            "76.9",
+            "48.7"
+          ]
+        ],
+        "table5": [
+          "0.858",
+          "0.604"
+        ],
+        "table12": null
+      },
+      {
+        "agent": "Codex",
+        "model": "GPT-5.4",
+        "noise": false,
+        "table3": [
+          "70.0",
+          "63.7",
+          "53.3"
+        ],
+        "table4": [
+          [
+            "76.5",
+            "66.7",
+            "57.8"
+          ],
+          [
+            "78.3",
+            "68.2",
+            "61.2"
+          ],
+          [
+            "25.6",
+            "41.0",
+            "15.4"
+          ]
+        ],
+        "table5": [
+          "0.762",
+          "0.346"
+        ],
+        "table12": null
+      },
+      {
+        "agent": "Codex",
+        "model": "GPT-5.4",
+        "noise": true,
+        "table3": [
+          "59.3",
+          "61.9",
+          "45.9"
+        ],
+        "table4": [
+          [
+            "66.7",
+            "66.7",
+            "51.0"
+          ],
+          [
+            "62.8",
+            "68.2",
+            "50.4"
+          ],
+          [
+            "28.2",
+            "28.2",
+            "17.9"
+          ]
+        ],
+        "table5": [
+          "0.775",
+          "0.391"
+        ],
+        "table12": null
+      }
+    ],
+    "pages": [
+      7,
+      8,
+      9,
+      21
+    ],
+    "scenarios": [
+      34,
+      43,
+      13
+    ],
+    "trials": 3
+  },
+  "sweops": {
+    "url": "https://arxiv.org/pdf/2611.06099v1",
+    "retrieved_utc": "2026-12-27T17:26:56+00:00",
+    "response_sha256": "3ab42e55deb96a0b6a36f85f1d8cb58915e5f66c65ea85e468d1f4a1d555b2b6",
+    "page": 14,
+    "rows": [
+      {
+        "agent": "Codex",
+        "model": "GPT-5.6 Luna",
+        "cells": [
+          27,
+          11,
+          8,
+          9
+        ]
+      },
+      {
+        "agent": "Claude Code",
+        "model": "Claude-Sonnet-5",
+        "cells": [
+          22,
+          4,
+          12,
+          17
+        ]
+      }
+    ]
+  },
+  "leaderboard": {
+    "url": "https://www.sregym.com/leaderboard",
+    "retrieved_utc": "2026-12-27T17:26:56+00:00",
+    "response_sha256": "a4bcd26dac648f254af1ccadd53437c95d77d3a3ce2d9a853b31e9dac1517558",
+    "boards": [
+      {
+        "id": "sregym-lite-1004",
+        "summary": "SREGym-Lite-1004 · 17 faults",
+        "cohort_url": "https://www.sregym.com/problems/cohorts/sregym-lite",
+        "entries": [
+          {
+            "agent": "Radar + Claude Code",
+            "model": "Claude Opus 5.5 (medium)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "MeldHQ MCP + Claude Code",
+            "model": "Claude Sonnet 5.5 (medium)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Chiron + Claude Code",
+            "model": "Claude Opus 5.5 (medium)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Cortex XCOR AI SRE",
+            "model": "GPT-6.2 Astra (low/medium)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Meld AI SRE",
+            "model": "Claude Sonnet 5.5 (medium)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Meld AI SRE",
+            "model": "DeepSeek V4.1 Flash 1214 (high)",
+            "noise": false,
+            "diagPct": 92.2,
+            "mitPct": 100,
+            "e2ePct": 92.2,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Talos",
+            "model": "GPT-6 Astra (low/low/ultra)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "CloudThinker",
+            "model": "GPT-6 Astra (low)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "CloudThinker",
+            "model": "GPT-6 Astra (max)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "CloudThinker",
+            "model": "GPT-6.1 Sol (low)",
+            "noise": false,
+            "diagPct": 94.1,
+            "mitPct": 98,
+            "e2ePct": 92.2,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-6 Astra (max)",
+            "noise": false,
+            "diagPct": 96.1,
+            "mitPct": 100,
+            "e2ePct": 96.1,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-6 Astra (medium)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 90.2,
+            "e2ePct": 90.2,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-6.1 Sol (max)",
+            "noise": false,
+            "diagPct": 98,
+            "mitPct": 90.2,
+            "e2ePct": 90.2,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-6.1 Sol (medium)",
+            "noise": false,
+            "diagPct": 98,
+            "mitPct": 90.2,
+            "e2ePct": 90.2,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-5.6 Sol (max)",
+            "noise": false,
+            "diagPct": 94.1,
+            "mitPct": 82.4,
+            "e2ePct": 76.5,
+            "third_party_mark": false
+          },
+          {
+            "agent": "CloudThinker",
+            "model": "Claude Opus 5",
+            "noise": false,
+            "diagPct": 94.1,
+            "mitPct": 80.4,
+            "e2ePct": 76.5,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Claude Code",
+            "model": "Claude Opus 5",
+            "noise": false,
+            "diagPct": 90.2,
+            "mitPct": 78.4,
+            "e2ePct": 70.6,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-5.6 Terra (max)",
+            "noise": false,
+            "diagPct": 82.4,
+            "mitPct": 74.5,
+            "e2ePct": 62.7,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Chiron + Claude Code",
+            "model": "Claude Sonnet 5",
+            "noise": false,
+            "diagPct": 73.5,
+            "mitPct": 79.4,
+            "e2ePct": 61.8,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-5.6 Luna (max)",
+            "noise": false,
+            "diagPct": 84.3,
+            "mitPct": 74.5,
+            "e2ePct": 60.8,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-5.6 Sol (medium)",
+            "noise": false,
+            "diagPct": 72.5,
+            "mitPct": 64.7,
+            "e2ePct": 49,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Claude Code",
+            "model": "Claude Sonnet 5",
+            "noise": false,
+            "diagPct": 54.9,
+            "mitPct": 62.7,
+            "e2ePct": 45.1,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Claude Code",
+            "model": "Claude Opus 4.8",
+            "noise": false,
+            "diagPct": 58.8,
+            "mitPct": 54.9,
+            "e2ePct": 41.2,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Devin Oncall",
+            "model": "Claude Opus 5.5 (high)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Devin Oncall",
+            "model": "GPT-6 Astra (max)",
+            "noise": false,
+            "diagPct": 100,
+            "mitPct": 100,
+            "e2ePct": 100,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Devin Oncall",
+            "model": "Claude Opus 5.5 (medium)",
+            "noise": false,
+            "diagPct": 97.1,
+            "mitPct": 97.1,
+            "e2ePct": 97.1,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Devin Oncall",
+            "model": "GPT-6.1 Sol (max)",
+            "noise": false,
+            "diagPct": 94.1,
+            "mitPct": 100,
+            "e2ePct": 94.1,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Devin Oncall",
+            "model": "GPT-6 Astra (medium)",
+            "noise": false,
+            "diagPct": 91.2,
+            "mitPct": 100,
+            "e2ePct": 91.2,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Devin Oncall",
+            "model": "Claude Fable 5.1 (high)",
+            "noise": false,
+            "diagPct": 97.1,
+            "mitPct": 88.2,
+            "e2ePct": 85.3,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Devin Oncall",
+            "model": "GPT-6.1 Sol (medium)",
+            "noise": false,
+            "diagPct": 94.1,
+            "mitPct": 91.2,
+            "e2ePct": 85.3,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Devin Oncall",
+            "model": "Claude Fable 5.1 (medium)",
+            "noise": false,
+            "diagPct": 88.2,
+            "mitPct": 88.2,
+            "e2ePct": 82.4,
+            "third_party_mark": true
+          }
+        ]
+      },
+      {
+        "id": "sregym-1120",
+        "summary": "SREGym-1120 · 85 faults",
+        "cohort_url": "https://www.sregym.com/problems/cohorts/sregym-1120",
+        "entries": [
+          {
+            "agent": "Radar + Claude Code",
+            "model": "Claude Opus 5.5 (medium)",
+            "noise": false,
+            "diagPct": 98.9,
+            "mitPct": 95.9,
+            "e2ePct": 95.2,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Stratus",
+            "model": "Claude Sonnet 4.6",
+            "noise": false,
+            "diagPct": 61.5,
+            "mitPct": 78.5,
+            "e2ePct": 54.8,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Stratus",
+            "model": "Claude Sonnet 4.6",
+            "noise": true,
+            "diagPct": 51.5,
+            "mitPct": 61.1,
+            "e2ePct": 39.6,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Stratus",
+            "model": "Kimi K2.5",
+            "noise": false,
+            "diagPct": 40.4,
+            "mitPct": 40.4,
+            "e2ePct": 27.4,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Stratus",
+            "model": "Kimi K2.5",
+            "noise": true,
+            "diagPct": 38.1,
+            "mitPct": 41.9,
+            "e2ePct": 26.7,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Claude Code",
+            "model": "Claude Sonnet 4.6",
+            "noise": false,
+            "diagPct": 72.6,
+            "mitPct": 75.6,
+            "e2ePct": 60.7,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Claude Code",
+            "model": "Claude Sonnet 4.6",
+            "noise": true,
+            "diagPct": 62.6,
+            "mitPct": 76.3,
+            "e2ePct": 53.7,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-5.4",
+            "noise": false,
+            "diagPct": 70,
+            "mitPct": 63.7,
+            "e2ePct": 53.3,
+            "third_party_mark": false
+          },
+          {
+            "agent": "Codex",
+            "model": "GPT-5.4",
+            "noise": true,
+            "diagPct": 59.3,
+            "mitPct": 61.9,
+            "e2ePct": 45.9,
+            "third_party_mark": false
+          },
+          {
+            "agent": "GitHub Copilot",
+            "model": "GPT-5.5 (max)",
+            "noise": false,
+            "diagPct": 81.9,
+            "mitPct": 76.7,
+            "e2ePct": 70,
+            "third_party_mark": false
+          },
+          {
+            "agent": "GitHub Copilot",
+            "model": "GPT-5.6 Sol (max)",
+            "noise": false,
+            "diagPct": 83.3,
+            "mitPct": 83.7,
+            "e2ePct": 72.2,
+            "third_party_mark": false
+          },
+          {
+            "agent": "GitHub Copilot",
+            "model": "GPT-5.6 Terra (max)",
+            "noise": false,
+            "diagPct": 82.6,
+            "mitPct": 80.4,
+            "e2ePct": 70,
+            "third_party_mark": false
+          },
+          {
+            "agent": "GitHub Copilot",
+            "model": "Claude Opus 4.8 (medium)",
+            "noise": false,
+            "diagPct": 81.1,
+            "mitPct": 75.6,
+            "e2ePct": 69.3,
+            "third_party_mark": false
+          },
+          {
+            "agent": "GitHub Copilot",
+            "model": "Claude Sonnet 5 (medium)",
+            "noise": false,
+            "diagPct": 85.2,
+            "mitPct": 77.8,
+            "e2ePct": 70.7,
+            "third_party_mark": false
+          },
+          {
+            "agent": "MeldHQ MCP + Claude Code",
+            "model": "Claude Sonnet 5.5 (medium)",
+            "noise": false,
+            "diagPct": 94.1,
+            "mitPct": 91.4,
+            "e2ePct": 89.4,
+            "third_party_mark": true
+          },
+          {
+            "agent": "Chiron + Claude Code",
+            "model": "Claude Sonnet 4.6 (medium)",
+            "noise": true,
+            "diagPct": 87.1,
+            "mitPct": 80.6,
+            "e2ePct": 72.9,
+            "third_party_mark": true
+          }
+        ]
+      }
+    ]
+  }
+}

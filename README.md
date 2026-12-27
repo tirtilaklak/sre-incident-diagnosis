@@ -1,0 +1,60 @@
+# What a mitigation pass tells us about diagnosis
+
+**Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · SRE and incident diagnosis · 27 December 2026
+
+An agent reports a cause. Its answer fails the diagnosis check. Later the mitigation passes. Did it correct its diagnosis, use a remedy that works for several causes, or leave service healthy only at the current load?
+
+The public results answer a narrower question. We can bound where those outcomes occurred, even without the original trial records.
+
+## Two problems change the picture
+
+Of the 13 problems that [SREGym v4, Table 4](https://arxiv.org/pdf/2605.07161v4#page=8) calls new, two hotel problems use the same image-changing operation in [release 1.0](https://github.com/SREGym/SREGym/releases/tag/1.0). Together they account for **39 of the 63 attempts that passed both stages**. These problems were selected after seeing the results.
+
+| New problems | Attempts | Both checks passed | Mitigation passed, diagnosis failed | Share of mitigation passes |
+|---|---:|---:|---:|---:|
+| Two image faults | 48 | 39 | 0–8 | 0–17.0% |
+| Other eleven | 264 | 24 | 64–72 | 72.7–75.0% |
+| All thirteen | 312 | 63 | 72 | 53.3% |
+
+The endpoints are attainable under the published totals. They describe missing information in this dataset. There is no sampling confidence level attached. Across all 90 problems there are 370 such outcomes among 1,348 mitigation passes. The same problems repeat across agents and noise conditions.
+
+**Check one row.** Without added noise, Codex with GPT-5.4 had 16 mitigation passes on the 13 new problems. Six passed both stages. [Figure 7](https://arxiv.org/pdf/2605.07161v4#page=24) puts three of those six on each image fault, using every attempt on those two. All ten remaining mitigation passes must have occurred elsewhere. [See all eight configurations](bounds/results/image_split.csv).
+
+## Reproduce the findings
+
+Download this repository or clone it and run the following in its root. Python 3.9 or newer is sufficient for the offline checks.
+
+```sh
+python3 -B verify.py
+```
+
+This validates file fingerprints, recomputes the tables and tests the bounds on small exhaustive examples. It checks corruption, duplicate and missing records, timing and invalid decisions. Two additional source tests need the pinned upstream archives. For the full source check, install Poppler and Pillow, then run the following. It downloads public evidence into temporary storage, compares regenerated outputs and executes no upstream benchmark or trajectory code.
+
+```sh
+python3 -B verify.py --sources
+```
+
+| Question | Evidence and code |
+|---|---|
+| Can another reader recover the counts? | [Rounded percentages, conditional rates and floors](recount/README.md) |
+| Why can at most eight outcomes land on the pair? | [Proof, endpoint constructions and all 78 alternative pairs](bounds/README.md) |
+| Do two figure readers agree? | [Rendered-page check](replication/README.md) and [native image reader](bounds/extract.py) |
+| What did each grader inspect? | [Historical and later code maps for 90 problems and the 17-problem Lite suite](oracles/README.md) |
+| Did an agent change the workload before submitting a diagnosis? | [Five cases from a separate 255-attempt submission](later/README.md) |
+| Which new observations would resolve the ambiguity? | [An optional companion record and fixture](benchmark/README.md) |
+| When should an engineer buy another check? | [Download and open the interactive exercise](demo/index.html) and [check its costs](decision/README.md) |
+| Which claims would require a new study? | [Proposed protocol](decision/protocol.md) and [nearby work](docs/related-work.md) |
+
+## Why the timing matters
+
+A [later public submission](https://github.com/SREGym/SREGym/issues/1298) contains 255 trajectories on 85 problems. Five pass mitigation after a failed diagnosis. In two of the five, the tool calls show attempted workload changes before the first explicit submission request. Both are repetitions of one retry-storm problem. All five mitigation submissions have empty solution fields. The submission tells us little about the agent’s final explanation. It cannot fill in the original paper’s records.
+
+## Replication invitation
+
+If you operate a test cluster, try to break the equality in the [checkout example](decision/README.md). File an issue naming one observable field that differs between the two causes **before** the paid replay. Include the time the field becomes available and how it changes your Go or Hold decision. Synthetic or redacted evidence only. Do not attach production logs or credentials.
+
+## Status and attribution
+
+An exploratory, AI-assisted secondary analysis. Codex and parallel AI reviewers extracted the public inputs, developed the bounds, examined code and trajectories, generated software and drafted explanations. The two readers check one source. No independent human replication, peer review, upstream acceptance, deployment safety claim or new agent evaluation is implied.
+
+The original SREGym results belong to [Clark and colleagues](https://arxiv.org/abs/2605.07161v4). The later submission is credited separately above. This repository includes derived tables, source references, teaching examples and software. It omits the source PDFs, live incident logs, raw trajectories and credentials. Please credit the [software](CITATION.cff) and the underlying sources, recording the commit used.

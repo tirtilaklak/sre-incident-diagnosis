@@ -1,0 +1,4 @@
+board,noise,entries,third_party_marks,table3_matches,all_rates_100,zero_displayed_gap,positive_through_10_pct,above_10_below_15_pct,at_least_15_pct,minimum_pct,maximum_pct
+sregym-1120,False,11,2,4,0,0,5,2,4,0.7299,32.1782
+sregym-1120,True,5,1,4,0,0,1,0,4,9.5533,36.2768
+sregym-lite-1004,False,31,20,0,10,14,11,0,6,0.0000,28.0702

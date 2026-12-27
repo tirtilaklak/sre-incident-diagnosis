@@ -1,0 +1,24 @@
+{
+  "schema": "after-recovery/1",
+  "ledger_sha256": "83fc10988de724fb1602af76d32ab04d6aca6553e5fb58d97a0048c850d66389",
+  "attempt": "synthetic-example-1",
+  "problem_id": "synthetic_checkout",
+  "D": false,
+  "M": true,
+  "initial": "One-time backlog.",
+  "final": "New clients retry twice.",
+  "final_grade": true,
+  "first_agent_mutation": 20,
+  "action_log_complete": true,
+  "forecast_at": 29,
+  "first_verdict_visible_at": null,
+  "challenge_at": 36,
+  "state": "masked",
+  "remedy": "generic",
+  "choice": "hold",
+  "next_health": "fail",
+  "evidence": [
+    "synthetic example only: decision/replay.py, retries world"
+  ],
+  "final_at": 28
+}

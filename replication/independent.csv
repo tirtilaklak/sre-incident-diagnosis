@@ -1,0 +1,10 @@
+agent,noise,faulty_image_joint,update_incompatible_joint,new_D,new_M,new_joint,pair_joint,pair_M_only_min,pair_M_only_max,other_joint,other_M_only_min,other_M_only_max
+Claude Code,False,3,3,15,29,11,6,0,0,5,18,18
+Stratus-S,False,3,2,13,23,7,5,0,1,2,15,16
+Codex,False,3,3,10,16,6,6,0,0,0,10,10
+Stratus-K,False,3,1,6,5,4,4,0,1,0,0,1
+Claude Code,True,2,3,20,30,19,5,0,1,14,10,11
+Stratus-S,True,2,1,8,12,4,3,0,3,1,5,8
+Codex,True,2,3,11,11,7,5,0,1,2,3,4
+Stratus-K,True,3,2,7,9,5,5,0,1,0,3,4
+Combined,both,21,18,90,135,63,39,0,8,24,64,72

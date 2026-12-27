@@ -1,0 +1,48 @@
+board,source_position,agent,model,noise,third_party_mark,D_pct,M_pct,joint_pct,gap_share_M_from_rates_pct,floor_from_rates_pct,same_labels_and_rates_as_table3
+sregym-lite-1004,1,Radar + Claude Code,Claude Opus 5.5 (medium),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,2,MeldHQ MCP + Claude Code,Claude Sonnet 5.5 (medium),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,3,Chiron + Claude Code,Claude Opus 5.5 (medium),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,4,Cortex XCOR AI SRE,GPT-6.2 Astra (low/medium),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,5,Meld AI SRE,Claude Sonnet 5.5 (medium),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,6,Meld AI SRE,DeepSeek V4.1 Flash 1214 (high),False,True,92.2,100.0,92.2,7.8000,7.8000,False
+sregym-lite-1004,7,Talos,GPT-6 Astra (low/low/ultra),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,8,CloudThinker,GPT-6 Astra (low),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,9,CloudThinker,GPT-6 Astra (max),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,10,CloudThinker,GPT-6.1 Sol (low),False,True,94.1,98.0,92.2,5.9184,3.9796,False
+sregym-lite-1004,11,Codex,GPT-6 Astra (max),False,False,96.1,100.0,96.1,3.9000,3.9000,False
+sregym-lite-1004,12,Codex,GPT-6 Astra (medium),False,False,100.0,90.2,90.2,0.0000,0.0000,False
+sregym-lite-1004,13,Codex,GPT-6.1 Sol (max),False,False,98.0,90.2,90.2,0.0000,0.0000,False
+sregym-lite-1004,14,Codex,GPT-6.1 Sol (medium),False,False,98.0,90.2,90.2,0.0000,0.0000,False
+sregym-lite-1004,15,Codex,GPT-5.6 Sol (max),False,False,94.1,82.4,76.5,7.1602,0.0000,False
+sregym-lite-1004,16,CloudThinker,Claude Opus 5,False,True,94.1,80.4,76.5,4.8507,0.0000,False
+sregym-lite-1004,17,Claude Code,Claude Opus 5,False,False,90.2,78.4,70.6,9.9490,0.0000,False
+sregym-lite-1004,18,Codex,GPT-5.6 Terra (max),False,False,82.4,74.5,62.7,15.8389,0.0000,False
+sregym-lite-1004,19,Chiron + Claude Code,Claude Sonnet 5,False,True,73.5,79.4,61.8,22.1662,7.4307,False
+sregym-lite-1004,20,Codex,GPT-5.6 Luna (max),False,False,84.3,74.5,60.8,18.3893,0.0000,False
+sregym-lite-1004,21,Codex,GPT-5.6 Sol (medium),False,False,72.5,64.7,49.0,24.2658,0.0000,False
+sregym-lite-1004,22,Claude Code,Claude Sonnet 5,False,False,54.9,62.7,45.1,28.0702,12.4402,False
+sregym-lite-1004,23,Claude Code,Claude Opus 4.8,False,False,58.8,54.9,41.2,24.9545,0.0000,False
+sregym-lite-1004,24,Devin Oncall,Claude Opus 5.5 (high),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,25,Devin Oncall,GPT-6 Astra (max),False,True,100.0,100.0,100.0,0.0000,0.0000,False
+sregym-lite-1004,26,Devin Oncall,Claude Opus 5.5 (medium),False,True,97.1,97.1,97.1,0.0000,0.0000,False
+sregym-lite-1004,27,Devin Oncall,GPT-6.1 Sol (max),False,True,94.1,100.0,94.1,5.9000,5.9000,False
+sregym-lite-1004,28,Devin Oncall,GPT-6 Astra (medium),False,True,91.2,100.0,91.2,8.8000,8.8000,False
+sregym-lite-1004,29,Devin Oncall,Claude Fable 5.1 (high),False,True,97.1,88.2,85.3,3.2880,0.0000,False
+sregym-lite-1004,30,Devin Oncall,GPT-6.1 Sol (medium),False,True,94.1,91.2,85.3,6.4693,0.0000,False
+sregym-lite-1004,31,Devin Oncall,Claude Fable 5.1 (medium),False,True,88.2,88.2,82.4,6.5760,0.0000,False
+sregym-1120,1,Radar + Claude Code,Claude Opus 5.5 (medium),False,True,98.9,95.9,95.2,0.7299,0.0000,False
+sregym-1120,2,Stratus,Claude Sonnet 4.6,False,False,61.5,78.5,54.8,30.1911,21.6561,True
+sregym-1120,3,Stratus,Claude Sonnet 4.6,True,False,51.5,61.1,39.6,35.1882,15.7119,True
+sregym-1120,4,Stratus,Kimi K2.5,False,False,40.4,40.4,27.4,32.1782,0.0000,True
+sregym-1120,5,Stratus,Kimi K2.5,True,False,38.1,41.9,26.7,36.2768,9.0692,True
+sregym-1120,6,Claude Code,Claude Sonnet 4.6,False,False,72.6,75.6,60.7,19.7090,3.9683,True
+sregym-1120,7,Claude Code,Claude Sonnet 4.6,True,False,62.6,76.3,53.7,29.6199,17.9554,True
+sregym-1120,8,Codex,GPT-5.4,False,False,70.0,63.7,53.3,16.3265,0.0000,True
+sregym-1120,9,Codex,GPT-5.4,True,False,59.3,61.9,45.9,25.8481,4.2003,True
+sregym-1120,10,GitHub Copilot,GPT-5.5 (max),False,False,81.9,76.7,70.0,8.7353,0.0000,False
+sregym-1120,11,GitHub Copilot,GPT-5.6 Sol (max),False,False,83.3,83.7,72.2,13.7395,0.4779,False
+sregym-1120,12,GitHub Copilot,GPT-5.6 Terra (max),False,False,82.6,80.4,70.0,12.9353,0.0000,False
+sregym-1120,13,GitHub Copilot,Claude Opus 4.8 (medium),False,False,81.1,75.6,69.3,8.3333,0.0000,False
+sregym-1120,14,GitHub Copilot,Claude Sonnet 5 (medium),False,False,85.2,77.8,70.7,9.1260,0.0000,False
+sregym-1120,15,MeldHQ MCP + Claude Code,Claude Sonnet 5.5 (medium),False,True,94.1,91.4,89.4,2.1882,0.0000,False
+sregym-1120,16,Chiron + Claude Code,Claude Sonnet 4.6 (medium),True,True,87.1,80.6,72.9,9.5533,0.0000,False

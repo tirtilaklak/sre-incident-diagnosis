@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: software
+title: "SRE and incident diagnosis — bounds on SREGym mitigation outcomes"
+message: "Cite this software version, the SREGym paper and the source cohort used."
+authors:
+  - family-names: Ozdem
+    given-names: Musa Emin
+    orcid: "https://orcid.org/0009-0002-9130-9101"
+version: "0.1.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/tirtilaklak/sre-incident-diagnosis"
+keywords: [SREGym, site reliability engineering, incident diagnosis, mitigation, agent evaluation, partial identification]

@@ -1,0 +1,17 @@
+agent,model,noise,given,M_pass,denominator,reconstructed,rounded,published,agrees
+Stratus,Claude Sonnet 4.6,False,D,148,166,0.89156627,0.892,0.892,True
+Stratus,Claude Sonnet 4.6,False,no_D,64,104,0.61538462,0.615,0.615,True
+Stratus,Claude Sonnet 4.6,True,D,107,139,0.76978417,0.770,0.770,True
+Stratus,Claude Sonnet 4.6,True,no_D,58,131,0.44274809,0.443,0.443,True
+Stratus,Kimi K2.5,False,D,74,109,0.67889908,0.679,0.679,True
+Stratus,Kimi K2.5,False,no_D,35,161,0.21739130,0.217,0.217,True
+Stratus,Kimi K2.5,True,D,72,103,0.69902913,0.699,0.699,True
+Stratus,Kimi K2.5,True,no_D,41,167,0.24550898,0.246,0.246,True
+Claude Code,Claude Sonnet 4.6,False,D,164,196,0.83673469,0.837,0.836,False
+Claude Code,Claude Sonnet 4.6,False,no_D,40,74,0.54054054,0.541,0.541,True
+Claude Code,Claude Sonnet 4.6,True,D,145,169,0.85798817,0.858,0.858,True
+Claude Code,Claude Sonnet 4.6,True,no_D,61,101,0.60396040,0.604,0.604,True
+Codex,GPT-5.4,False,D,144,189,0.76190476,0.762,0.762,True
+Codex,GPT-5.4,False,no_D,28,81,0.34567901,0.346,0.346,True
+Codex,GPT-5.4,True,D,124,160,0.77500000,0.775,0.775,True
+Codex,GPT-5.4,True,no_D,43,110,0.39090909,0.391,0.391,True

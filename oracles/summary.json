@@ -1,0 +1,113 @@
+{
+  "repository": "https://github.com/SREGym/SREGym",
+  "v1": "8e993d4020eb611d13e1e1f254bb837714792316",
+  "current": "de01eed56e5d1bd5dcc65445f971f1ba9c8e0c97",
+  "manifest": "https://raw.githubusercontent.com/SREGym/SREGym-website/3e1bc26527af5c67a0fc23f74931336043c55b05/public/data/sregym-0508-problems.csv",
+  "interpretation": "Static assignments. No trials, observed passes or validated repair rates.",
+  "v1_0508": {
+    "n": 90,
+    "plain_MitigationOracle": 34,
+    "plain_AlertOracle": 18,
+    "either_plain": 52,
+    "observations": {
+      "alerts": 18,
+      "application": 1,
+      "configuration": 20,
+      "connectivity": 7,
+      "cpu": 1,
+      "health": 41,
+      "resilience": 2
+    },
+    "restart_assessment": {
+      "persists": 2,
+      "unknown": 88
+    }
+  },
+  "current_0508_active": {
+    "n": 70,
+    "plain_MitigationOracle": 17,
+    "plain_AlertOracle": 14,
+    "either_plain": 31,
+    "observations": {
+      "alerts": 14,
+      "application": 11,
+      "configuration": 11,
+      "connectivity": 11,
+      "cpu": 1,
+      "health": 20,
+      "resilience": 2
+    },
+    "restart_assessment": {
+      "persists": 21,
+      "plausible": 1,
+      "unknown": 48
+    }
+  },
+  "current_0508_retired_source": {
+    "n": 20,
+    "plain_MitigationOracle": 10,
+    "plain_AlertOracle": 1,
+    "either_plain": 11,
+    "observations": {
+      "alerts": 1,
+      "application": 2,
+      "configuration": 2,
+      "connectivity": 4,
+      "health": 11
+    },
+    "restart_assessment": {
+      "persists": 9,
+      "unknown": 11
+    }
+  },
+  "current_0508_including_retired_source": {
+    "n": 90,
+    "plain_MitigationOracle": 27,
+    "plain_AlertOracle": 15,
+    "either_plain": 42,
+    "observations": {
+      "alerts": 15,
+      "application": 13,
+      "configuration": 13,
+      "connectivity": 15,
+      "cpu": 1,
+      "health": 31,
+      "resilience": 2
+    },
+    "restart_assessment": {
+      "persists": 30,
+      "plausible": 1,
+      "unknown": 59
+    }
+  },
+  "current_lite": {
+    "n": 17,
+    "plain_MitigationOracle": 0,
+    "plain_AlertOracle": 0,
+    "either_plain": 0,
+    "observations": {
+      "application": 6,
+      "connectivity": 5,
+      "resilience": 6
+    },
+    "restart_assessment": {
+      "persists": 6,
+      "plausible": 2,
+      "unknown": 9
+    }
+  },
+  "lite_0508_overlap": 8,
+  "changed_check_names_including_retired_source": [
+    "astronomy_shop_ad_service_image_slow_load",
+    "incorrect_image",
+    "readiness_probe_misconfiguration_astronomy_shop",
+    "readiness_probe_misconfiguration_hotel_reservation",
+    "readiness_probe_misconfiguration_social_network",
+    "duplicate_pvc_mounts_astronomy_shop",
+    "duplicate_pvc_mounts_hotel_reservation",
+    "duplicate_pvc_mounts_social_network",
+    "env_variable_shadowing_astronomy_shop",
+    "trainticket_f22_sql_column_name_mismatch_error",
+    "kubelet_crash"
+  ]
+}

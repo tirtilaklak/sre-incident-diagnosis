@@ -1,0 +1,35 @@
+{
+  "issue": "https://github.com/SREGym/SREGym/issues/1298",
+  "archive_sha256": "be6f8b83bcb2df25692bff43dec28839314685e2540566877d30e1454d905351",
+  "total": 255,
+  "diagnosis_by_mitigation": {
+    "True": {
+      "True": 228,
+      "False": 7,
+      "missing": 5
+    },
+    "False": {
+      "True": 5,
+      "False": 0,
+      "missing": 7
+    },
+    "missing": {
+      "True": 0,
+      "False": 0,
+      "missing": 3
+    }
+  },
+  "checks": {
+    "diagnosis_step_with_request_and_receipt": 252,
+    "diagnosis_text_match_after_shell_tokenization": 252
+  },
+  "discordant": 5,
+  "workload_before_first_submit": 2,
+  "workload_before_diagnosis": 2,
+  "workload_or_probe_before_diagnosis": 4,
+  "diagnosis_and_mitigation_same_step": 2,
+  "mitigation_receipts": 5,
+  "independent_post_state": 0,
+  "nonempty_mitigation_payload": 0,
+  "recovery_response_after_last_write": 3
+}

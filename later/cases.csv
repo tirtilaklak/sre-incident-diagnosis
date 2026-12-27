@@ -1,0 +1,6 @@
+problem_id,attempt,first_submit_step,diagnosis_step,mitigation_step,write_before_first_submit,prior_workload_steps,prior_probe_steps,same_step_write,later_workload_steps,recovery_response_after_last_write,mitigation_receipt,nonempty_mitigation_payload,independent_post_state
+capacity_decrease_rpc_retry_storm,2,9,22,22,True,8,6|7|14,False,,True,True,False,False
+capacity_decrease_rpc_retry_storm,3,16,16,29,True,13,5|6|9|10|11|12,False,22,True,True,False,False
+kafka_queue_problems,1,11,15,15,False,,8,False,,False,True,False,False
+operator_wrong_operator_image,1,12,12,18,False,,,False,,False,True,False,False
+trainticket_f17_nested_sql_select_clause_error,2,9,10,23,False,,7|8,False,15,True,True,False,False
