@@ -6,7 +6,7 @@ authors:
   - family-names: Ozdem
     given-names: Musa Emin
     orcid: "https://orcid.org/0009-0002-9130-9101"
-version: "0.2.1"
+version: "0.3.0"
 date-released: "2026-12-27"
 repository-code: "https://github.com/tirtilaklak/sre-incident-diagnosis"
 keywords: [SREGym, site reliability engineering, incident diagnosis, mitigation, agent evaluation, partial identification]
@@ -20,11 +20,11 @@ preferred-citation:
   institution:
     name: ScienceToStartup
   publisher:
-    name: Zenodo
+    name: ScienceToStartup
   year: 2026
   month: 12
   date-published: "2026-12-27"
   version: "1.0"
   doi: "10.5281/zenodo.25697234"
   url: "https://doi.org/10.5281/zenodo.25697234"
-  notes: "Working paper reviewed by the author. It has not been peer reviewed."
+  notes: "Archived by Zenodo. Working paper reviewed by the author. It has not been peer reviewed."

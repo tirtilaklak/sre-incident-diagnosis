@@ -4,7 +4,10 @@
 CITATION.cff
 README.md
 RELEASE-FILES
+REUSE.md
+VERSIONS.md
 benchmark/README.md
+benchmark/UPSTREAM.md
 benchmark/after_recovery.py
 benchmark/example.json
 benchmark/fixture.jsonl
@@ -25,6 +28,7 @@ bounds/results/zero_joint.csv
 bounds/test_analyze.py
 bounds/test_pair_sensitivity.py
 decision/README.md
+decision/forecast-preregistration.md
 decision/policies.csv
 decision/protocol.md
 decision/replay.py

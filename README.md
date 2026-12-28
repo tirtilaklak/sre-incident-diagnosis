@@ -10,6 +10,8 @@ The public results answer a narrower question. We can bound where those outcomes
 
 Musa Emin Ozdem reviewed the ten-page working paper. Zenodo hosts version 1.0. The paper has not been peer reviewed. It adds an exact sensitivity check and an example of how to decide whether a rollout can resume. The original analysis remains available at [v0.1.0](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.1.0).
 
+**Software v0.3.0** · [What page 10 reproduces](VERSIONS.md) · [Reuse terms](REUSE.md) · [Source and build checks](#reproduce-the-findings)
+
 ## Two problems change the picture
 
 Of the 13 problems that [SREGym v4, Table 4](https://arxiv.org/pdf/2605.07161v4#page=8) calls new, two hotel problems use the same image-changing operation in [release 1.0](https://github.com/SREGym/SREGym/releases/tag/1.0). Together they account for **39 of the 63 attempts that passed both stages**. These problems were selected after seeing the results.
@@ -21,6 +23,14 @@ Of the 13 problems that [SREGym v4, Table 4](https://arxiv.org/pdf/2605.07161v4#
 | All thirteen | 312 | 63 | 72 | 53.3% |
 
 The endpoints are attainable under the published totals. They describe missing information in this dataset. There is no sampling confidence level attached. Across all 90 problems there are 370 such outcomes among 1,348 mitigation passes. The same problems repeat across agents and noise conditions.
+
+### What keeping the configurations separate adds
+
+If we pool first, nine of the 72 split results can fall on the pair. The smallest difference in shares is 63/87 minus 9/48, or 53.66 percentage points. One configuration rules out the ninth result. The difference becomes 64/88 minus 8/47, or 55.71 points. The gain is 2.04 points using unrounded fractions. Much of the contrast follows from selecting the two highest joint counts. Across [all 78 pairs](bounds/results/pair_sensitivity.csv), the number for which the other eleven must have the higher share rises from eight to fifteen.
+
+### Where the result changes
+
+Compare the same eleven identifiers without added noise. The original four clean configurations imply 43/50 to 45/52 (86.0–86.5%). In [MeldHQ’s later submission](later/shared.csv), three of 18 recorded mitigation passes lacked a passing diagnosis. Nine of 33 attempts lack a mitigation grade. Completing missing outcomes in every consistent way gives 3/25 to 8/23 (12.0–34.8%). Under Radar’s reported 90 × 3 roster and rounding, the [upper bound](later/comparison.json) is 2/22 (9.1%). Radar provides no observed rate for those eleven here. The systems, versions and grading procedures can differ. Pooling would hide the differences, and the records cannot tell us why they arose.
 
 **Check one row.** Without added noise, Codex with GPT-5.4 had 16 mitigation passes on the 13 new problems. Six passed both stages. [Figure 7](https://arxiv.org/pdf/2605.07161v4#page=24) puts three of those six on each image fault, using every attempt on those two. All ten remaining mitigation passes must have occurred elsewhere. [See all eight configurations](bounds/results/image_split.csv).
 
@@ -36,7 +46,10 @@ This validates file fingerprints, recomputes the tables and tests the bounds on 
 
 ```sh
 python3 -B verify.py --sources
+python3 -B verify.py --paper
 ```
+
+The paper check also requires Tectonic and a first-run TeX bundle. Run it from the repository root. [Source, paper checksum and build instructions](manuscript/README.md). The software version is separate from the paper version. Keep the release manifest and checksums with the source.
 
 | Question | Evidence and code |
 |---|---|
@@ -45,9 +58,9 @@ python3 -B verify.py --sources
 | Do two figure readers agree? | [Rendered-page check](replication/README.md) and [native image reader](bounds/extract.py) |
 | What did each grader inspect? | [Historical and later code maps for 90 problems and the 17-problem Lite suite](oracles/README.md) |
 | Did an agent change the workload before submitting a diagnosis? | [Five cases from a separate 255-attempt submission](later/README.md) |
-| Which new observations would resolve the ambiguity? | [An optional companion record and fixture](benchmark/README.md) |
+| Which new observations would resolve the ambiguity? | [Optional companion fixture](benchmark/README.md) and [upstream proposal](benchmark/UPSTREAM.md) |
 | When should an engineer buy another check? | [Download and open the interactive exercise](demo/index.html) and [check its costs](decision/README.md) |
-| Which claims would require a new study? | [Proposed protocol](decision/protocol.md) and [nearby work](docs/related-work.md) |
+| Which claims would require a new study? | [Forecast protocol for review](decision/forecast-preregistration.md), [earlier design](decision/protocol.md) and [nearby work](docs/related-work.md) |
 
 ## Why the timing matters
 

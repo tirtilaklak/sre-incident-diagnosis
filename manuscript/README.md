@@ -4,7 +4,7 @@ Musa Emin Ozdem · 27 December 2026 · [Working paper v1.0 on Zenodo](https://do
 
 The starting point is a disagreement between two grades. The original trials do not tell us what the agent thought after the repair. The paper asks how much we can learn from the grades alone.
 
-The [first code snapshot](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/27db2a068aac2396a0875d8192720ce07300222a) reproduces the main bounds. This directory adds the full paper and a sensitivity calculation. With mitigation outcomes and fault membership fixed, at least 27 diagnosis grades would need to change among the 135 passing mitigations for the two hotel faults to match or exceed the other eleven faults’ share of failed diagnoses. The pair was chosen after inspecting the grades. The threshold does not estimate grader accuracy.
+Read the [version note](../VERSIONS.md) for the scope of the page 10 citation and clarifications to pages 8 and 9. The [first code snapshot](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/27db2a068aac2396a0875d8192720ce07300222a) reproduces the main bounds. This directory adds the full paper and a sensitivity calculation. With mitigation outcomes and fault membership fixed, at least 27 diagnosis grades would need to change among the 135 passing mitigations for the two hotel faults to match or exceed the other eleven faults’ share of failed diagnoses. The pair was chosen after inspecting the grades. The threshold does not estimate grader accuracy.
 
 ## Reproduce the new calculation
 
