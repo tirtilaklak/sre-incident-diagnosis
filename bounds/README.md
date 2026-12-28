@@ -41,13 +41,27 @@ The [by-check file](results/by_check.csv) gives separate attainable ranges for e
 
 [Zero joint](results/zero_joint.csv) repeats the calculation for two questions. Across the eight configurations, between 68 and 363 of 370 mitigation-only outcomes must or could fall in a problem and configuration with zero joint passes in its three attempts. On problems with zero joint passes across all 24 attempts the range is 0 to 221. The much wider ambiguity at the problem level is a reason to preserve attempt data.
 
+## What the configuration totals add
+
+The same 13 problems give 78 possible pairs. We chose the two hotel faults after seeing their scores. Their unusually high joint count already forces a large separation. To see how much the method adds, compute the smallest feasible difference between the other eleven and each pair. Each share uses passing mitigations as its denominator. A split is a passing mitigation with a failed initial diagnosis.
+
+| Evidence retained for the selected pair | Pair at the minimum gap | Other eleven at that allocation | Minimum gap | Pairs with positive minimum |
+|---|---:|---:|---:|---:|
+| Pooled counts and joint totals | 9/48 | 63/87 | 53.66 points | 8 of 78 |
+| Also retain all eight configuration margins | 8/47 | 64/88 | 55.71 points | 15 of 78 |
+
+The improvement is **2.04 percentage points**. Subtract the exact gaps 288/517 and 249/464 before rounding. This gain comes from one fewer available slot. In clean Stratus Kimi only one mitigation-only outcome can occupy the pair's two available slots.
+
+[The comparison table](results/pair_sensitivity.csv) retains both exact fractions and percentage points. [The script](pair_sensitivity.py) enumerates nonnegative two-by-two grade counts inside and outside each pair. Within each configuration the unfilled positions on each fault can take any of the three remaining labels. Adding feasible sets across configurations preserves every attainable allocation. One pair with zero joint passes can have no passing mitigations. Its share in that allocation is undefined. The table flags this case and minimizes over defined shares. No undefined allocation occurs in the 15 strictly positive comparisons. These 78 overlapping comparisons reuse the same observations and provide no independent confirmation.
+
 ## Reproduction
 
-From the repository root, run the following with Python 3.9 or later. The first two commands work offline. The extraction uses Poppler and Pillow. It reads the native four-color image, cross-checks nine interior points per cell, parses the row labels on both pages, and fails if either mapping or the source fingerprint is wrong.
+From the repository root, run the following with Python 3.9 or later. The first three commands work offline. The extraction uses Poppler and Pillow. It reads the native four-color image, cross-checks nine interior points per cell, parses the row labels on both pages, and fails if either mapping or the source fingerprint is wrong.
 
 ```sh
 python3 -B bounds/analyze.py
 python3 -B bounds/check_split.py
+python3 -B bounds/pair_sensitivity.py
 curl -fsSL https://arxiv.org/pdf/2605.07161v4 -o /tmp/sregym-v4.pdf
 python3 -B bounds/extract.py /tmp/sregym-v4.pdf > /tmp/sregym-joint.csv
 cmp /tmp/sregym-joint.csv bounds/joint.csv

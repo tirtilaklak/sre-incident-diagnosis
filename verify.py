@@ -1,27 +1,18 @@
 """Verify the release snapshot. --sources also retrieves pinned public inputs into a temporary copy."""
-import csv,hashlib,io,json,os,shutil,subprocess,sys,tempfile
+import argparse, csv, shutil, subprocess, sys, tempfile
+from verification.inventory import freeze, integrity
+from verification.paper import build
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 def must(ok,msg):
     if not ok:raise ValueError(msg)
-def integrity(root):
-    seen=set()
-    for line in (root/'SHA256SUMS').read_text().splitlines():
-        digest,rel=line.split('  ',1)
-        p=root/rel
-        must(rel not in seen and root in p.resolve().parents and not p.is_symlink(),rel)
-        seen.add(rel)
-        must(hashlib.sha256(p.read_bytes()).hexdigest()==digest,'Missing or changed: '+rel)
-    must(len(seen)>=60,'Incomplete inventory')
-    print(len(seen),'files match the pinned inventory',flush=True)
-    return seen
 def run(root,*args,output=None):
     subprocess.run([sys.executable,'-B',*args],cwd=root,check=True,stdout=output)
 def offline(root):
-    for cmd in [('manuscript/check-labels.py',),('recount/recount.py','--check'),('bounds/analyze.py',),('bounds/check_split.py',),('decision/replay.py',)]:
+    for cmd in [('manuscript/check-labels.py',),('recount/recount.py','--check'),('bounds/analyze.py',),('bounds/check_split.py',),('bounds/pair_sensitivity.py',),('later/comparison.py',),('decision/replay.py',)]:
         run(root,*cmd)
-    for folder in ['recount','bounds','decision','benchmark','oracles','later']:
-        run(root,'-m','unittest','discover','-s',folder)
+    for folder in ['recount','bounds','decision','benchmark','oracles','later','replication','verification']:
+        run(root,'-m','unittest','discover','-v','-s',folder)
     with (root/'replication/independent.csv').open() as fp:
         second=list(csv.DictReader(fp))
     with (root/'bounds/results/image_split.csv').open() as fp:
@@ -41,16 +32,36 @@ def full(root,files):
             (d/f).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(root/f,d/f)
         pdf=d/'sregym.pdf'
-        subprocess.run(['curl','--max-time','100','-fsSL','https://arxiv.org/pdf/2605.07161v4','-o',pdf],check=True)
+        subprocess.run(['curl','--retry','2','--max-time','100','-fsSL','https://arxiv.org/pdf/2605.07161v4','-o',pdf],check=True)
         with (d/'bounds/joint.csv').open('wb') as out:run(d,'bounds/extract.py',pdf,output=out)
         run(d,'replication/verify.py',pdf,'--check')
         run(d,'oracles/audit.py','--fetch')
-        run(d,'later/review.py')
+        run(d,'later/comparison.py','--sources')
         integrity(d)
         offline(d)
-if __name__=='__main__':
-    must(sys.argv[1:] in ([],['--sources']),'Usage: python3 -B verify.py [--sources]')
-    files=integrity(ROOT)
-    if sys.argv[1:]:full(ROOT,files)
-    else:offline(ROOT)
-    print('Verification complete.')
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sources", action="store_true", help="verify pinned public inputs")
+    parser.add_argument("--paper", action="store_true", help="rebuild the published v1.0 manuscript")
+    parser.add_argument("--reference-pdf", type=Path, help="use a local copy of Zenodo v1.0 with --paper")
+    parser.add_argument("--freeze", action="store_true", help="maintainer only, refresh the roster and checksums")
+    args = parser.parse_args()
+    if args.reference_pdf and not args.paper:
+        parser.error("--reference-pdf requires --paper")
+    if args.freeze:
+        if args.sources or args.paper:
+            parser.error("freeze and verify separately")
+        freeze(ROOT)
+        return
+    files = integrity(ROOT)
+    if args.sources:
+        full(ROOT, files)
+    else:
+        offline(ROOT)
+    if args.paper:
+        build(ROOT, files, args.reference_pdf)
+    print("Verification complete.")
+
+
+if __name__ == "__main__":
+    main()

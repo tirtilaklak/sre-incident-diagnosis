@@ -23,7 +23,7 @@ The [SREGym-0508 cohort](https://www.sregym.com/problems/cohorts/sregym-0508) su
 ## Independent checks
 
 1. Render pages 24 and 25 as RGB rasters at 300 dpi. Use word positions from the text layer to align the 90 row labels, the four agent columns and the four color scale ticks. Normalize spaces, hyphens and underscores when matching IDs. Reject missing or duplicate rows.
-2. Read a 7 × 7 pixel patch at each cell center. Reject patches with mixed colors or an ambiguous match to the color scale. All 720 cells were read. Repeating the extraction at 240 dpi gave the same 32 joint totals and both output files.
+2. Read a 7 × 7 pixel patch at each cell center. Reject patches with mixed colors or an ambiguous match to the color scale. Compare all 720 cells with [the first reader](../bounds/joint.csv) by problem ID, configuration and noise condition. A swap within a group can preserve the totals. Any unequal cells now fail the check and the error lists each conflicting ID. Repeating the extraction at 240 dpi gave the same 32 joint totals and both output files.
 3. Read Tables 3 and 4 separately from the raw text stream. Match each rate to the nearest whole count and verify the rounding error is less than half a displayed unit. All eight overall joint totals and the 24 group totals match the figures. The two Stratus rows follow the model order in Table 3.
 4. For each problem, subtract the joint count from three. Enumerate every way to fill the remaining positions with mitigation only, diagnosis only or neither. Combine the possibilities across problems within each subset and keep only combinations that reproduce all three New-group margins. This establishes feasible ranges without inventing trial labels.
 

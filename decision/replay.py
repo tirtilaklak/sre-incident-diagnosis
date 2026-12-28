@@ -16,16 +16,36 @@ class Traffic:
     source:str
     def __post_init__(self):
         if self.source not in WORLDS:raise ValueError('Invalid cause')
-    def at(self,phase,arm='repair'):
-        # Track which pool holds the work, even though both have equal capacity.
-        pools={'original':80,'rebuilt':80,'spare':80}
-        target='original' if phase=='incident' else {'repair':'rebuilt','failover':'spare'}[arm]
-        # One launch has a fixed backlog of 40 duplicates, OR every new request
-        # has two redundant client retries. The cause is fixed over all phases.
-        backlog=phase=='incident' and self.source=='backlog'
-        copies=3 if self.source=='retries' or backlog else 1
-        if phase not in ['incident','paused','next']:raise ValueError(phase)
-        return wave(40,0 if phase=='paused' else 20,copies,pools[target])
+    def attempts(self, phase):
+        """Each item is (order ID, origin). Origin is privileged, outside observation()."""
+        if phase not in ('incident', 'paused', 'next'):
+            raise ValueError(phase)
+        baseline = [(i, 'background') for i in range(40)]
+        if phase == 'paused':
+            return baseline
+        fresh = range(40, 60) if phase == 'incident' else range(60, 80)
+        attempts = baseline + [(i, 'new_order') for i in fresh]
+        if self.source == 'retries':
+            attempts += [(i, 'client_retry') for i in fresh] * 2
+        elif phase == 'incident':
+            attempts += [(i, 'queued_copy') for i in fresh] * 2
+        return attempts
+
+    def at(self, phase, arm='repair'):
+        pools = {'original': 80, 'rebuilt': 80, 'spare': 80}
+        target = 'original' if phase == 'incident' else {'repair': 'rebuilt', 'failover': 'spare'}[arm]
+        cap = pools[target]
+        offered = len(self.attempts(phase))
+        return dict(offered=offered, accepted=min(offered, cap),
+                    rejected=max(0, offered-cap), limit=cap)
+
+    def isolated_replay(self):
+        """Run only the fresh group, then add the observed stable background once."""
+        new_load = sum(origin != 'background' for _, origin in self.attempts('next'))
+        base = self.at('paused')['offered']
+        return dict(new_attempts=new_load, attempts_per_order=F(new_load, 20),
+                    offered=base+new_load, limit=80)
+
     def observation(self,arm):
         return dict(incident=self.at('incident'),operation=ARMS[arm],
                     exposure='new group paused',at_second_60=self.at('paused',arm),deadline_seconds=120)
@@ -54,7 +74,9 @@ def run():
                     for w,wt in [('backlog',1-p),('retries',p)]:
                         if not wt:continue
                         obj=Traffic(w)
-                        probe=obj.at('next',arm)
+                        probe=obj.isolated_replay()
+                        if probe['offered'] != obj.at('next',arm)['offered']:
+                            raise ValueError('Isolated replay did not predict next load')
                         action='go' if probe['offered']<=probe['limit'] else 'hold'
                         cost=loss(first,price,obj.truth(arm),action if first=='check' else None)
                         expected+=wt*cost

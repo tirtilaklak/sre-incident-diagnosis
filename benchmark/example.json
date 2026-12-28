@@ -1,6 +1,6 @@
 {
-  "schema": "after-recovery/1",
-  "ledger_sha256": "83fc10988de724fb1602af76d32ab04d6aca6553e5fb58d97a0048c850d66389",
+  "schema": "after-recovery/2",
+  "ledger_sha256": "961432f6336619899dd8a2ceb7a00bb04ddfe205fad7c69c6ec7f766c367f064",
   "attempt": "synthetic-example-1",
   "problem_id": "synthetic_checkout",
   "D": false,
@@ -20,5 +20,24 @@
   "evidence": [
     "synthetic example only: decision/replay.py, retries world"
   ],
-  "final_at": 28
+  "final_at": 28,
+  "last_agent_mutation": 24,
+  "action_count": 3,
+  "actions": [
+    {
+      "seq": 1,
+      "mono": 4,
+      "kind": "read"
+    },
+    {
+      "seq": 2,
+      "mono": 20,
+      "kind": "mutation"
+    },
+    {
+      "seq": 3,
+      "mono": 24,
+      "kind": "mutation"
+    }
+  ]
 }

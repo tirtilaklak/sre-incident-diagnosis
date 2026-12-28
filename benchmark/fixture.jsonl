@@ -1,10 +1,10 @@
 {"problem_id": "synthetic_checkout", "phase": "stage:diagnosis", "event": "start", "mono": 0}
 {"problem_id": "synthetic_checkout", "phase": "stage:diagnosis", "event": "end", "mono": 12, "outcome": "submitted"}
 {"problem_id": "synthetic_checkout", "phase": "evaluate:diagnosis", "event": "start", "mono": 13}
-{"problem_id": "synthetic_checkout", "phase": "evaluate:diagnosis", "event": "end", "mono": 14}
+{"problem_id": "synthetic_checkout", "phase": "evaluate:diagnosis", "event": "end", "mono": 14, "outcome": "ok"}
 {"problem_id": "synthetic_checkout", "phase": "stage:mitigation", "event": "start", "mono": 15}
 {"problem_id": "synthetic_checkout", "phase": "stage:mitigation", "event": "end", "mono": 30, "outcome": "submitted"}
 {"problem_id": "synthetic_checkout", "phase": "evaluate:mitigation", "event": "start", "mono": 31}
-{"problem_id": "synthetic_checkout", "phase": "evaluate:mitigation", "event": "end", "mono": 34}
+{"problem_id": "synthetic_checkout", "phase": "evaluate:mitigation", "event": "end", "mono": 34, "outcome": "ok"}
 {"problem_id": "synthetic_checkout", "phase": "cleanup", "event": "start", "mono": 41}
-{"problem_id": "synthetic_checkout", "phase": "cleanup", "event": "end", "mono": 45}
+{"problem_id": "synthetic_checkout", "phase": "cleanup", "event": "end", "mono": 45, "outcome": "ok"}

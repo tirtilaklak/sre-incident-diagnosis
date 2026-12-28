@@ -1,12 +1,49 @@
 name: Verify analysis
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
 permissions:
   contents: read
 jobs:
   offline:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: python3 -B verify.py
+  release:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install extraction and typesetting tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils libfontconfig1 libgraphite2-3 libharfbuzz0b libicu74
+          python3 -m pip install -r verification/requirements.txt
+          cd "$RUNNER_TEMP"
+          curl -fsSL --max-time 120 --retry 2 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-gnu.tar.gz' -o tectonic.tar.gz
+          echo '1a715688baf591e650c8aeb160ae934e181685eecbb38b317de30b269ac5d606  tectonic.tar.gz' | sha256sum -c -
+          tar -xzf tectonic.tar.gz tectonic
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Reconstruct public results and compare ten rendered pages
+        run: |
+          python3 -V
+          tectonic -V
+          pdftotext -v
+          python3 -B verify.py --sources --paper

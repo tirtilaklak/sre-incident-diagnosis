@@ -22,3 +22,20 @@ class TestReplay(unittest.TestCase):
         self.assertFalse(any(F(r['regret']) for r in rows if r['policy']=='minimum_loss'))
         self.assertEqual({(r['price'],int(r['regret'])) for r in rows
             if r['signal']=='ambiguous' and r['policy']=='best_direct'},{(1,3),(5,0)})
+
+class ObservableEvidence(unittest.TestCase):
+    def test_same_launch_ids_distinct_origin(self):
+        a, b = [Traffic(w).attempts('incident') for w in WORLDS]
+        self.assertEqual([i for i, origin in a], [i for i, origin in b])
+        self.assertEqual(sum(origin == 'queued_copy' for i, origin in a), 40)
+        self.assertEqual(sum(origin == 'client_retry' for i, origin in b), 40)
+
+    def test_fresh_ids_and_load(self):
+        for world, expected in [('backlog', 1), ('retries', 3)]:
+            traffic = Traffic(world)
+            launch, fresh = [{i for i, origin in traffic.attempts(phase) if origin != 'background'}
+                             for phase in ('incident', 'next')]
+            self.assertEqual((len(launch), len(fresh), len(launch & fresh)), (20, 20, 0))
+            check = traffic.isolated_replay()
+            self.assertEqual(check['attempts_per_order'], expected)
+            self.assertEqual(check['offered'], 40 + expected*20)

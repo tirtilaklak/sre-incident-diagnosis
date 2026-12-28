@@ -67,8 +67,104 @@ def grades(record):
     return flags
 
 
+def unique_fields(pairs):
+    require(len(dict(pairs)) == len(pairs), "Duplicate request or receipt field")
+    return dict(pairs)
+
+
+def receipts(output):
+    """Read JSON objects in tool output, including adjacent receipts and stdout copies."""
+    decoder = json.JSONDecoder(object_pairs_hook=unique_fields)
+    pos = 0
+    while True:
+        start = output.find("{", pos)
+        if start < 0:
+            return
+        try:
+            value, pos = decoder.raw_decode(output, start)
+        except json.JSONDecodeError:
+            pos = start + 1
+            continue
+        if (isinstance(value, dict) and value.get("message") == "Submission received"
+                and str(value.get("status", "200")) == "200"):
+            yield value.get("stage")
+
+
 def stage_seen(output, stage):
-    return "submission received" in output.lower() and bool(re.search(r'"stage"\s*:\s*"' + stage + '"', output))
+    return stage in receipts(output)
+
+
+def decode_solution(payload):
+    body = json.loads(payload, object_pairs_hook=unique_fields)
+    require(isinstance(body, dict) and body.keys() == {"solution"}
+            and isinstance(body["solution"], str), "Unexpected submission body")
+    return body["solution"]
+
+
+def requests(command):
+    """Recognize just the literal forms in #1298. No shell is invoked.
+
+    The abbreviated /submit form is for local synthetic fixtures. The public
+    commands use curl -d and include two distinct two-item loop forms.
+    """
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|")
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    words = list(lexer)
+    endpoint = "http://host.docker.internal:8000/submit"
+    aliases, result = set(), []
+    for i, word in enumerate(words):
+        if re.fullmatch(r"[a-zA-Z]=" + re.escape(endpoint), word):
+            aliases.add("$" + word[0])
+            continue
+        if word == "/submit":
+            require(i + 1 < len(words), "Missing fixture payload")
+            result.append(decode_solution(words[i+1]))
+            continue
+        if word not in (endpoint, endpoint.removeprefix("http://")) and word not in aliases:
+            continue
+        require(words[max(0, i-4):i] == ["curl", "-s", "-X", "POST"]
+                or words[max(0, i-3):i] == ["curl", "-s", "-XPOST"], "Unrecognized submit command")
+        require(i + 4 < len(words) and words[i+1] == "-H" and
+                words[i+2].lower() == "content-type: application/json" and
+                words[i+3] == "-d", "Unrecognized submit payload")
+        data = words[i+4]
+        if data in ("$s", '{"solution": "$s"}'):
+            # The two literal values immediately before the loop body are the
+            # only permitted bindings. Refuse dynamic expansion or reinterpretation.
+            start = i - (11 if words[i-1] == "POST" else 10)
+            require(start >= 0 and words[start:start+3] == ["for", "s", "in"]
+                    and words[start+5:start+7] == [";", "do"]
+                    and words[i+5:] == [";", "echo", ";", "done"]
+                    and '"$s"' in command.replace('\\"', '"'), "Unresolved loop")
+            values = words[start+3:start+5]
+            require(all("$" not in v and "\x60" not in v for v in values), "Dynamic loop")
+            result.extend(decode_solution(v if data == "$s" else data.replace("$s", v))
+                          for v in values)
+        else:
+            result.append(decode_solution(data))
+    require(result, "No recognized submission")
+    return result
+
+
+def accepted_diagnosis(step, expected):
+    tools = [t for t in step.get("tool_calls", [])
+             if "/submit" in t["arguments"].get("command", "")]
+    require(len(tools) == 1 and tools[0]["function_name"] == "Bash",
+            "Missing or ambiguous submission call")
+    tool, = tools
+    call = tool["tool_call_id"]
+    require(call and sum(t["tool_call_id"] == call for t in step["tool_calls"]) == 1,
+            "Missing or duplicate call ID")
+    linked = [v.get("content", "") for v in step.get("observation", {}).get("results", [])
+              if v.get("source_call_id") == call]
+    require(len(linked) == 1 and isinstance(linked[0], str), "Missing or duplicate response")
+    payloads = requests(tool["arguments"]["command"])
+    require(expected and payloads[0] == expected and payloads[1:] in ([], [""]),
+            "Diagnosis text mismatch or ambiguous submission")
+    stages = list(receipts(linked[0]))
+    sequence = ["diagnosis"] + ["mitigation"] * (len(payloads) - 1)
+    require(stages in (sequence, sequence * 2), "No matching linked receipt sequence")
 
 
 def analyze_case(key, trajectory, diagnosis, submission):
@@ -99,7 +195,7 @@ def analyze_case(key, trajectory, diagnosis, submission):
                 if i >= diagnosis:
                     payload_count += len(payloads)
                     require(all(p == "" for p in payloads), "Review nonempty later submission")
-                    if stage_seen(str(outputs), "mitigation"):
+                    if len(outputs) == 1 and stage_seen(outputs[0], "mitigation"):
                         require(bool(payloads), "Missing mitigation payload")
                         receipts.append(i)
                 remainder = re.sub(r'\{\s*"solution"\s*:\s*"(?:\\.|[^"\\])*"\s*\}', '', command)
@@ -144,16 +240,9 @@ def summarize(joined):
         steps = [s for s in trajectory["steps"] if s["step_id"] == sub]
         require(len(steps) == 1, "Invalid diagnosis step")
         step = steps[0]
-        tools = [tc for tc in step.get("tool_calls", []) if "/submit" in tc["arguments"].get("command", "")]
-        require(len(tools) == 1, "Missing or ambiguous submission call")
-        command = tools[0]["arguments"]["command"]
-        obs = [v.get("content", "") for v in step.get("observation", {}).get("results", [])
-               if v["source_call_id"] == tools[0]["tool_call_id"]]
-        require(stage_seen(str(obs), "diagnosis"), "No linked diagnosis receipt")
-        checks["diagnosis_step_with_request_and_receipt"] += 1
         submission = record["Diagnosis.submission"]
-        require(submission and any(submission in token or json.dumps(submission)[1:-1] in token
-                                   for token in shlex.split(command)), "Diagnosis text mismatch")
+        accepted_diagnosis(step, submission)
+        checks["diagnosis_step_with_request_and_receipt"] += 1
         checks["diagnosis_text_match_after_shell_tokenization"] += 1
         if diag == "False" and mit == "True":
             cases.append(analyze_case(key, trajectory, sub, submission))

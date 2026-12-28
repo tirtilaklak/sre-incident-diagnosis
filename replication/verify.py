@@ -11,7 +11,6 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 PDF_SHA256 = "3e99f9eb63ffac4580734f29042b2993c47183a78c2e7da5c9e6343f36f0f8b3"
@@ -40,6 +39,7 @@ def cohort():
 
 def colors(page, dpi, content):
     """Locate cells by PDF text coordinates and read their centers in an RGB raster."""
+    from PIL import Image
     flags = ["-f", str(page), "-l", str(page)]
     raw = subprocess.check_output(["pdftoppm", *flags, "-singlefile", "-png", "-r", str(dpi), "-"],
                                   input=content)
@@ -146,6 +146,29 @@ def ranges(pair, other, counts):
                 other_joint=sum(other), other_M_only_min=m-j-hi, other_M_only_max=m-j-lo)
 
 
+def compare_cells(readings, file=ROOT.parent / "bounds" / "joint.csv"):
+    """Compare by the original ID and condition, independent of row order."""
+    agents = ("claude", "stratus_s", "codex", "stratus_k")
+    columns = [a + suffix for suffix in ("_clean", "_noisy") for a in agents]
+    with file.open(encoding="utf-8", newline="") as f:
+        rows = csv.DictReader(f)
+        require(rows.fieldnames == ["figure_row", "problem_id", *columns], "Bad cell schema")
+        expected = {}
+        for row in rows:
+            fault = row["problem_id"]
+            require(None not in row, "Extra column")
+            for column in columns:
+                key = (fault, column)
+                require(key not in expected and row[column] in ("0", "1", "2", "3"),
+                        f"Duplicate or invalid cell {key}")
+                expected[key] = int(row[column])
+    require(len(expected) == 720 and readings.keys() == expected.keys(),
+            f"Missing or unexpected cells {readings.keys() ^ expected.keys()}")
+    differences = [f"{f}/{c}: reader 1={expected[f,c]}, reader 2={readings[f,c]}"
+                   for f, c in sorted(expected) if readings[f,c] != expected[f,c]]
+    require(not differences, "Cell disagreement: " + " | ".join(differences))
+
+
 def analyze(pdf, dpi):
     content = pdf.read_bytes()
     require(hashlib.sha256(content).hexdigest() == PDF_SHA256, "Supply the exact SREGym v4 PDF")
@@ -156,12 +179,15 @@ def analyze(pdf, dpi):
     require(all(lookup[name][0] == "New" for name in selected), "Incorrect group")
     output = []
     new_fault_rows = []
+    readings = {}
     for page in (24, 25):
         noise = page == 25
         matrix = colors(page, dpi, content)
         require(matrix.keys() == lookup.keys(), f"Unmatched IDs: {matrix.keys() ^ lookup.keys()}")
         for name in sorted(matrix):
             label, original = lookup[name]
+            for k, v in zip(("claude", "stratus_s", "codex", "stratus_k"), matrix[name]):
+                readings[original, k + ("_noisy" if noise else "_clean")] = v
             if label == "New":
                 new_fault_rows.append(dict(id=original, noise=noise,
                                            **dict(zip(ORDER, matrix[name]))))
@@ -179,6 +205,7 @@ def analyze(pdf, dpi):
             output.append(dict(agent=agent, noise=noise, faulty_image_joint=pair[0],
                                update_incompatible_joint=pair[1], new_D=counts[0],
                                new_M=counts[1], new_joint=counts[2], **ranges(pair, rest, counts)))
+    compare_cells(readings)
     sums = {k: sum(r[k] for r in output) for k in output[0] if k not in ("agent","noise")}
     output.append(dict(agent="Combined", noise="both", **sums))
     return output, new_fault_rows
@@ -203,7 +230,7 @@ def main():
                 writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
                 writer.writeheader()
                 writer.writerows(rows)
-    print("Read all 720 cells and matched all 32 joint totals.")
+    print("Matched all 720 keyed cells and matched all 32 joint totals.")
     print("Checked both CSVs." if args.check else "Rebuilt both CSVs.")
 
 
