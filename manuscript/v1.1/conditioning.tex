@@ -1,0 +1,35 @@
+\subsection{How much of the gap comes from the choice of pair?}
+
+Suppose we knew the joint counts on the two hotel problems and the totals for \nc{}, but had lost the breakdown by configuration. The pair would still account for 39 joint passes in 48 attempts. Place all nine remaining attempts in the mitigation-only cell. The other eleven problems must then account for 63 such attempts and 24 joint passes. Even this allocation leaves a large difference.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Information retained & Hotel pair & Other eleven & Minimum gap\\
+\midrule
+Pooled counts & \(9/48\) & \(63/87\) & 53.66 points\\
+Eight configurations & \(8/47\) & \(64/88\) & 55.71 points\\
+\bottomrule
+\end{tabular*}
+\caption{Closest attainable shares of passing mitigations with a failed diagnosis. The gap subtracts the pair's share from that of the other eleven. Points are percentage points.}
+\label{tab:gain}
+\end{table}
+
+Keeping the configurations separate rules out the ninth mitigation-only outcome on the pair. The gain in the minimum gap is
+\[
+ 100\left[\left(\frac{64}{88}-\frac{8}{47}\right)
+         -\left(\frac{63}{87}-\frac{9}{48}\right)\right]
+ = 2.0422\ldots\ \text{percentage points}.
+\]
+The subtraction uses the unrounded fractions. Much of the separation already follows from the joint counts on the two problems we chose after seeing the scores.
+
+\subsection{When the direction depends on the breakdown}
+
+For each of the \art{bounds/results/pair_sensitivity.csv}{78 possible pairs}, we calculated the smallest gap twice. We allowed every allocation that satisfies the pooled counts, then required the counts to agree within each configuration. We compared shares only where both denominators were positive. One pair has zero joint passes. If neither problem receives a mitigation-only outcome, its share is undefined.
+
+With pooled counts, the other eleven must have the higher share for eight pairs. Keeping the configurations separate increases that number to fifteen. The seven additional pairs each include exactly one of the two hotel faults.
+
+For example, take the application image fault and the kubelet crash. Together they have 22 joint passes. Pooling allows as many as 26 mitigation-only outcomes on the pair. The difference can reach \(46/87-26/48\), or \(-1.29\) points. Within configurations the pair can account for at most 24. The minimum becomes \(48/89-24/46\), or \(+1.76\) points. Only the second calculation identifies which group has the higher share.
+
+These comparisons reuse the same 13 problems. They measure what information the published breakdown adds. They do not provide 78 independent replications.

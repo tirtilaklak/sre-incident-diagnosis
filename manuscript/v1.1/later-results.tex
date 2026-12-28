@@ -1,0 +1,27 @@
+\subsection{Do later runs show the same split on the other eleven problems?}
+
+The original study includes four configurations without added noise (Table~\ref{tab:noise}). On the eleven problems outside the hotel pair, just seven attempts in those configurations passed both checks. The proportion of passing mitigations paired with a failed diagnosis must lie between \(43/50\) and \(45/52\). Two later systems give a different picture.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+Source & Failed diagnoses / passes & Share & Evidence\\
+\midrule
+Original, clean & 43/50 to 45/52 & 86.0--86.5\% & Feasible range\\
+MeldHQ & 3/18 & 16.7\% & Recorded passes\\
+MeldHQ, same trials & 3/25 to 8/23 & 12.0--34.8\% & All completions\\
+Radar & At most 2/22 & At most 9.1\% & Conditional bound\\
+\bottomrule
+\end{tabular*}
+\caption{Each denominator counts passing mitigations on the eleven IDs. The original clean comparison covers 132 attempts. MeldHQ supplies 33 attempts. The Radar bound assumes the same number of attempts on those IDs.}
+\label{tab:later}
+\end{table}
+
+\paragraph{MeldHQ.} The archive shares 70 of the original 90 identifiers. It includes \art{later/shared.csv}{all eleven} but omits the application image fault. Of the 33 attempts, 15 passed both checks, three passed mitigation alone and six passed diagnosis alone. Three of 18 recorded mitigation passes therefore came with a failed diagnosis \citep{meld}.
+
+Nine attempts lack a mitigation grade. Four of them passed diagnosis, two failed and three have no diagnosis grade. To minimize the share, give seven compatible attempts two passes and the remaining two a failed mitigation. This gives \(3/25\). To maximize it, assign a failed diagnosis and a passing mitigation to the five compatible attempts and a failed mitigation to the other four. This gives \(8/23\). These are limits on possible completions. The observed share remains \(3/18\).
+
+\paragraph{Radar.} \href{https://radarhq.io/blog/sregym-leaderboard}{Radar} reports three attempts on each of 90 SREGym-0508 faults. The \href{https://github.com/SREGym/SREGym-website/blob/3e1bc26527af5c67a0fc23f74931336043c55b05/lib/leaderboard-data.ts\#L63-L81}{entry for Radar with Claude Code and Opus 5.5} gives 98.9\% diagnosis, 95.9\% mitigation and 95.2\% joint success. With that roster and nearest-tenth rounding, these imply 267, 259 and 257 passes in 270 attempts. At most two of the 33 attempts on the eleven IDs can pass mitigation alone. At most eleven can fail mitigation, leaving at least 22 passes. The share is at most \(2/22\). The aggregate rates leave the actual count unknown.
+
+The \href{https://github.com/SREGym/SREGym-website/blob/3e1bc26527af5c67a0fc23f74931336043c55b05/lib/leaderboard-data.ts\#L822-L832}{leaderboard} displays multiple cohorts. We keep the \art{later/comparison.json}{three sources} separate. Shared names cannot establish identical faults, software versions, agents or grading rules. The earlier bounds still hold for the original attempts. They do not predict the size of the split on another system or explain the difference.

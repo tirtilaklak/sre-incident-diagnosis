@@ -6,11 +6,11 @@ An agent reports a cause. Its answer fails the diagnosis check. Later the mitiga
 
 The public results answer a narrower question. We can bound where those outcomes occurred, even without the original trial records.
 
-[Working paper on Zenodo](https://doi.org/10.5281/zenodo.25697234) · [Research page and PDF](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [Manuscript and sensitivity check](manuscript/) · [Interactive exercise](https://sciencetostartup.com/research/sre-incident-diagnosis/demo/) · [The next twenty customers](https://musaeminozdem.com/writing/the-next-twenty-customers)
+[Working paper v1.1 on Zenodo](https://doi.org/10.5281/zenodo.25703136) · [Research page and PDF](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [Source and checks for v1.1](manuscript/v1.1/) · [Interactive exercise](https://sciencetostartup.com/research/sre-incident-diagnosis/demo/) · [The next twenty customers](https://musaeminozdem.com/writing/the-next-twenty-customers)
 
-Musa Emin Ozdem reviewed the ten-page working paper. Zenodo hosts version 1.0. The paper has not been peer reviewed. It adds an exact sensitivity check and an example of how to decide whether a rollout can resume. The original analysis remains available at [v0.1.0](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.1.0).
+Musa Emin Ozdem reviewed the revised twelve-page paper. It checks all 78 fault pairs and asks whether the original pattern holds in two later submissions. The later submissions show a smaller share of failed initial diagnoses among passing mitigations. These comparisons cannot tell us why. The study has not been peer reviewed. The [first edition](https://doi.org/10.5281/zenodo.25697234) and its [source](manuscript/) remain available.
 
-**Software v0.3.0** · [What page 10 reproduces](VERSIONS.md) · [Reuse terms](REUSE.md) · [Source and build checks](#reproduce-the-findings)
+**[Analysis software v0.3.0](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.3.0)** · [Paper and software history](VERSIONS.md) · [Dataset](https://huggingface.co/datasets/muse26/sregym-mitigation-bounds) · [Reuse terms](REUSE.md) · [Source and build checks](#reproduce-the-findings)
 
 ## Two problems change the picture
 
@@ -46,10 +46,10 @@ This validates file fingerprints, recomputes the tables and tests the bounds on 
 
 ```sh
 python3 -B verify.py --sources
-python3 -B verify.py --paper
+python3 -B verify.py --paper 1.1
 ```
 
-The paper check also requires Tectonic and a first-run TeX bundle. Run it from the repository root. [Source, paper checksum and build instructions](manuscript/README.md). The software version is separate from the paper version. Keep the release manifest and checksums with the source.
+The paper check needs Tectonic and a TeX bundle. It rebuilds [v1.1](manuscript/v1.1/README.md) and compares the extracted text and all twelve rendered pages with the archived PDF. The original command, `python3 -B verify.py --paper`, still checks the ten-page [v1.0](manuscript/README.md). The [analysis snapshot](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/06e3b0d9ce57fed551535dd7cdca1867de5f24d0) predates the v1.1 manuscript. Use this checkout for the new edition.
 
 | Question | Evidence and code |
 |---|---|
@@ -72,6 +72,6 @@ If you operate a test cluster, try to break the equality in the [checkout exampl
 
 ## Status and attribution
 
-This is an exploratory, AI-assisted secondary analysis. OpenAI Codex and parallel AI agents extracted the public inputs, developed the bounds, examined code and trajectories, generated software and drafted explanations. Page 10 describes the use of AI. Both extraction methods use the same published figures. There has been no independent human replication or new agent evaluation. These results do not establish deployment safety or imply upstream acceptance.
+This is an exploratory, AI-assisted secondary analysis. OpenAI Codex and parallel AI agents extracted the public inputs, developed the bounds, examined code and trajectories, generated software and drafted explanations. Page 12 of v1.1 describes the use of AI. Both extraction methods use the same published figures. There has been no independent human replication or new agent evaluation. These results do not establish deployment safety or imply upstream acceptance.
 
-The original SREGym results belong to [Clark and colleagues](https://arxiv.org/abs/2605.07161v4). The later submission is credited separately above. This repository includes derived tables, source references, teaching examples and software. It omits the source PDFs, live incident logs, raw trajectories and credentials. Cite the [working paper](https://doi.org/10.5281/zenodo.25697234) using [BibTeX](manuscript/citation.bib) or [CITATION.cff](CITATION.cff). If you use the software, record the commit and credit the underlying sources.
+The original SREGym results belong to [Clark and colleagues](https://arxiv.org/abs/2605.07161v4). The later submission is credited separately above. This repository includes derived tables, source references, teaching examples and software. It omits the source PDFs, live incident logs, raw trajectories and credentials. Cite the [working paper](https://doi.org/10.5281/zenodo.25703136) using [BibTeX](manuscript/v1.1/citation.bib) or [CITATION.cff](CITATION.cff). If you use the software, record the commit and credit the underlying sources.

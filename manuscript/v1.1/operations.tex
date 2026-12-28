@@ -1,0 +1,31 @@
+\section{What to ask before increasing exposure}
+A diagnosis has practical value when it predicts how the service will behave under a change the operator is considering. In the Google Home incident described by \citet{mace}, user reports subsided after the team raised a quota. When the release reached all users, traffic hit the limits again. The next example isolates one possible reason why present health could be a poor guide to the next step. It is a constructed example, separate from that incident and from SREGym.
+
+\subsection{A checkout service with two possible causes}
+Consider one-second intervals. A service accepts at most 80 requests per second and already handles 40. It rejects any excess. A new group places 20 distinct orders per second. Offered load reaches 100, so 20 requests per second fail. The incident lead pauses the new group and observes 40 accepted requests with no rejections.
+
+Each new order ID appears three times at launch. In one case a queue released two extra copies of each order once. In the other, the client sends two retries per order. Even the sequence of IDs is identical. A trusted record of which component sent each request would distinguish the causes. Our \art{decision/replay.py}{model} withholds that origin from the operator.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.097cm,y=.7cm,font=\small]
+\foreach \y/\n/\x/\c in {4/Initial overload/100/ink,3/After pause/40/ink,2/Next group with cleared backlog/60/sea,1/Next group with retries/100/rust}{
+ \node[anchor=east] at (-1.4,\y){\n};
+ \fill[\c] (0,\y-.22) rectangle (\x,\y+.22);
+ \node[anchor=west] at (\x+.7,\y){\x};
+}
+\draw[ink,thick,densely dashed] (80,.5) -- (80,4.43);
+\draw[white,thick,densely dashed] (80,.78) -- (80,1.22);
+\draw[white,thick,densely dashed] (80,3.78) -- (80,4.22);
+\node[anchor=south,text=ink] at (80,4.45){Capacity 80};
+\end{tikzpicture}
+\caption{Offered requests per second in a hypothetical checkout. The first two observations coincide under both causes. The last two bars are alternative forecasts for the same rollout step.}
+\label{fig:traffic}
+\end{figure}
+
+\subsection{A stopping rule for the next group}
+Replay 20 fresh orders in isolation with no queued copies. Count attempts per order before deduplication. The queue explanation predicts 20 requests and the retry explanation 60. Add the background demand once to get the two forecasts in Figure~\ref{fig:traffic}. Hold if one order produces multiple purchases or the forecast exceeds capacity.
+
+With \(a\) attempts per order, the new group fits only if \(40+20a\leq80\), or \(a\leq2\). A service can prevent duplicate purchases yet still spend capacity on retries. Counting unique orders alone would miss \(a=3\).
+
+The calculation assumes a hard limit and steady demand. In production, allow a margin for variation. If reliable origin data already identify the extra attempts as client retries, the operator can hold the rollout without waiting for a replay.

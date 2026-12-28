@@ -1,4 +1,4 @@
-"""Build a clean copy of the v1.0 manuscript and compare all pages to the archived PDF."""
+"""Build the requested manuscript in isolation and compare all pages to the archived PDF."""
 import hashlib
 import os
 from pathlib import Path
@@ -6,9 +6,22 @@ import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
+from typing import NamedTuple
 
-PUBLISHED = "2d7fc2a13a85134a30bcb77b320fb55f25a915c87314bcf2bbae8589a8947b6d"
-URL = "https://zenodo.org/api/records/25697234/files/paper.pdf/content"
+
+class Edition(NamedTuple):
+    directory: str
+    record: str
+    sha256: str
+    page_count: int
+
+
+EDITIONS = {
+    "1.0": Edition("manuscript", "25697234",
+                   "2d7fc2a13a85134a30bcb77b320fb55f25a915c87314bcf2bbae8589a8947b6d", 10),
+    "1.1": Edition("manuscript/v1.1", "25703136",
+                   "12776bcd0746ced01cb0d233b5606e291208af426a40d5268a9df4018d46829b", 12),
+}
 
 
 def digest(data):
@@ -20,42 +33,46 @@ def check(ok, message):
         raise ValueError(message)
 
 
-def pages(path):
+def pages(path, expected=10):
     env = dict(os.environ, LC_ALL="C")
     result = subprocess.check_output(["pdfinfo", path], env=env).decode()
     count, = re.findall(r"^Pages:\s+(\d+)$", result, re.M)
-    check(int(count) == 10, "Expected ten pages")
+    check(int(count) == expected, f"Expected {expected} pages")
     text = subprocess.check_output(["pdftotext", "-layout", path, "-"], env=env)
     yield "text", digest(text)
-    for n in range(1, 11):
+    for n in range(1, expected + 1):
         ppm = subprocess.check_output(["pdftoppm", "-r", "120", "-singlefile",
                                        "-f", str(n), "-l", str(n), path], env=env)
         check(ppm.startswith(b"P6") and len(ppm) > 100_000, f"Empty page {n}")
         yield f"page {n}", digest(ppm)
 
 
-def build(root, files, reference=None):
+def build(root, files, reference=None, edition="1.0"):
+    paper = EDITIONS[edition]
+    url = f"https://zenodo.org/api/records/{paper.record}/files/paper.pdf/content"
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         ref = work / "published.pdf"
         if reference:
             shutil.copyfile(reference, ref)
         else:
-            subprocess.run(["curl", "--retry", "2", "--max-time", "120", "-fsSL", URL, "-o", ref],
+            subprocess.run(["curl", "--retry", "2", "--max-time", "120", "-fsSL", url, "-o", ref],
                            check=True)
-        check(digest(ref.read_bytes()) == PUBLISHED, "Unexpected reference paper")
-        print("Published SHA-256", PUBLISHED, flush=True)
+        check(digest(ref.read_bytes()) == paper.sha256, f"Unexpected reference paper for v{edition}")
+        print("Published SHA-256", paper.sha256, flush=True)
         for name in files:
-            if name.startswith("manuscript/") and (name.endswith(".tex") or name.endswith("/build.sh")):
+            path = Path(name)
+            if path.parent == Path(paper.directory) and (path.suffix == ".tex" or path.name == "build.sh"):
                 (work / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(root / name, work / name)
-        source = work / "manuscript"
+        source = work / paper.directory
         subprocess.run(["sh", "build.sh"], cwd=source, check=True)
         rebuilt = source / "paper.pdf"
         print("Clean build SHA-256", digest(rebuilt.read_bytes()))
-        original, current = dict(pages(ref)), dict(pages(rebuilt))
-        check(len(original) == len(current) == 11, "Incomplete text or raster comparison")
+        original = dict(pages(ref, paper.page_count))
+        current = dict(pages(rebuilt, paper.page_count))
+        check(len(original) == len(current) == paper.page_count + 1, "Incomplete text or raster comparison")
         for key, value in original.items():
-            check(value == current[key], f"Rebuilt {key} differs from v1.0")
+            check(value == current[key], f"Rebuilt {key} differs from v{edition}")
             print(value, key, "matches")
-        print("Paper v1.0 matches in extracted text and 10 rendered pages at 120 dpi.")
+        print(f"Paper v{edition} matches in extracted text and {paper.page_count} rendered pages at 120 dpi.")

@@ -1,0 +1,41 @@
+\section{Where the mitigation-only outcomes can be}
+The two image faults have 48 attempts. Subtracting the 39 joint passes leaves nine. At first sight, all nine could be passing mitigations with failed diagnoses. One configuration rules that out.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{All 13} & \multicolumn{2}{c}{Image pair} & \multicolumn{2}{c}{Other 11}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Agent & Condition & \(M\) & \(R\) & \(J\) & \(x\) & \(J\) & \(R-x\)\\
+\midrule
+Claude Code & Clean & 29 & 18 & 6 & 0 & 5 & 18\\
+Stratus S & Clean & 23 & 16 & 5 & 0--1 & 2 & 15--16\\
+Codex & Clean & 16 & 10 & 6 & 0 & 0 & 10\\
+Stratus K & Clean & 5 & 1 & 4 & 0--1 & 0 & 0--1\\
+\addlinespace[4pt]
+Claude Code & Noisy & 30 & 11 & 5 & 0--1 & 14 & 10--11\\
+Stratus S & Noisy & 12 & 8 & 3 & 0--3 & 1 & 5--8\\
+Codex & Noisy & 11 & 4 & 5 & 0--1 & 2 & 3--4\\
+Stratus K & Noisy & 9 & 4 & 5 & 0--1 & 0 & 3--4\\
+\midrule
+Combined & Both & 135 & 72 & 39 & 0--8 & 24 & 64--72\\
+\bottomrule
+\end{tabular*}
+\caption{Sharp bounds from Equation~\eqref{eq:bound}. Stratus S and Claude Code use Claude Sonnet 4.6. Stratus K uses Kimi K2.5 and Codex uses GPT-5.4. Each row pairs the smallest \(x\) with the largest \(R-x\), and conversely.}
+\label{tab:split}
+\end{table}
+
+\subsection{The missing ninth place}
+For clean Stratus K, four of the six attempts on the image pair pass both stages. There are two available places. Yet this configuration has just one mitigation-only outcome across all thirteen problems. At most one of the two places can hold it. The other seven places, spread across the remaining configurations, could all hold such outcomes. The upper bound is eight.
+
+In that same Stratus row, all four joint passes are on the pair. Assigning the remaining mitigation pass to the pair leaves zero passing mitigations on the other eleven. Assigning it outside gives those eleven a share of \(1/1\). Reporting zero percent for the first case would silently turn an empty denominator into a result.
+
+\subsection{A comparison that holds across all assignments}
+Let \(X\) be the sum of the eight values of \(x\). The two shares move in opposite directions as \(X\) ranges over the integers from zero to eight.
+\begin{equation}
+q_{\rm pair}=\frac{X}{39+X},\qquad
+q_{\rm other}=\frac{72-X}{24+72-X}.
+\label{eq:shares}
+\end{equation}
+Their closest approach occurs at \(X=8\). The pair's share is then \(8/47=17.0\%\) and the other eleven's is \(64/88=72.7\%\). Even this assignment leaves a gap of 55.7 percentage points. At \(X=0\), the shares are zero and \(72/96=75.0\%\). These limits measure missing allocation information in a fixed set of results.

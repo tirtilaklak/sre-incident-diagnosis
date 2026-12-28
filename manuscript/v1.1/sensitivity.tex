@@ -1,0 +1,38 @@
+\section{Sensitivity to the problems and agents included}
+Across all 90 problems, the share of passing mitigations paired with failed diagnoses rises from 24.0\% to 31.2\% with noise. Within \nc{}, the direction reverses. The difference survives removal of the two image faults under every feasible allocation.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Clean} & \multicolumn{2}{c}{With noise}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Problems & \(R/M\) & Share & \(R/M\) & Share\\
+\midrule
+All 90 & 167/697 & 24.0\% & 203/651 & 31.2\%\\
+Ported & 59/273 & 21.6\% & 84/263 & 31.9\%\\
+Similar & 63/351 & 17.9\% & 92/326 & 28.2\%\\
+New & 45/73 & 61.6\% & 27/62 & 43.5\%\\
+\addlinespace[4pt]
+Image pair & 0/21 to 2/23 & 0--8.7\% & 0/18 to 6/24 & 0--25.0\%\\
+Other eleven & 43/50 to 45/52 & 86.0--86.5\% & 21/38 to 27/44 & 55.3--61.4\%\\
+\bottomrule
+\end{tabular*}
+\caption{Shares among passing mitigations, pooled within each condition. The last two rows partition New. Each displayed fraction pairs a feasible numerator and denominator.}
+\label{tab:noise}
+\end{table}
+
+In \nc{}, joint passes rise from 28 to 35 while mitigation-only outcomes fall from 45 to 27. The lower share coexists with a decline in passing mitigations from 73 to 62. Conditioning on a pass changes which attempts enter the comparison.
+
+\subsection{The influence of Claude Code}
+Among the eleven, seven clean attempts pass both stages, compared with 17 under noise. Claude Code contributes five of the seven and 14 of the 17. In the noisy condition it has 10 or 11 mitigation-only outcomes on the eleven. Its share is therefore \(10/24\) or \(11/25\), well below the pooled range under noise.
+
+Removing Claude Code in both conditions leaves only five joint passes on the eleven. Now between 36 and 43 mitigations there lack passing diagnoses, a share of 87.8--89.6\%. The corresponding ranges when omitting Stratus S, Codex or Stratus K are 67.7--69.6\%, 69.9--72.5\% and 71.8--73.6\%, respectively.
+
+\subsection{Sensitivity to the diagnosis labels}
+Hold mitigation outcomes fixed and allow the diagnosis labels on passing mitigations to change. For a given \(X\), changing one label in the direction that closes the gap moves the pair's share by \(1/(39+X)\) or the other share by \(1/(96-X)\). The pair always has fewer passing mitigations, so changing a joint pass there to a mitigation-only pass narrows the gap fastest. The smallest number of changes that could eliminate the ordering is
+\[
+\left\lceil(39+X)\frac{72-X}{96-X}-X\right\rceil
+=\left\lceil\frac{2808-63X}{96-X}\right\rceil.
+\]
+The minimum over all nine values of \(X\) is 27. At \(X=8\), changing 26 labels would leave \(34/47<64/88\). Changing 27 would give \(35/47>64/88\). This calculation does not estimate how often a grader errs.

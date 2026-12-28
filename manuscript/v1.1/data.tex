@@ -1,0 +1,29 @@
+\section{What the published results identify}
+\subsection{The comparison}
+SREGym asks an agent to diagnose an injected failure in a running system and to mitigate it. A language model judges the submitted explanation against a checklist. A problem-specific program grades the mitigation. The benchmark withholds the diagnosis verdict from the agent \citep[Sections 2 and 3.3]{clark}. We call the graded account the initial diagnosis. This label gives no assurance that the account preceded every attempt to intervene.
+
+\citet[Table 5]{clark} ask how often mitigation succeeds given a correct or incorrect diagnosis. We condition on mitigation success. Among passing mitigations, we ask what fraction lack a passing initial diagnosis and which problems could account for that fraction. On SWEOps-Bench, a separate incident benchmark, 8 of 17 Codex recoveries and 12 of 29 Claude Code recoveries lack successful root cause localization \citep[Figure 7b]{chen}. The tasks and grading rules differ, so those counts remain separate.
+
+\subsection{Units and reconstruction}
+Four agent and model combinations each face the same 90 problems in two conditions. In the noisy condition the framework introduces two random noise patterns every five minutes, lasting two minutes each. We call the other condition clean. Each configuration has three attempts per problem. The 2,160 attempts therefore reuse the same problems, often under the same fault injection procedures.
+
+For a row of \(n\) attempts, let \(D\) count passing diagnoses and \(M\) passing mitigations. Let \(J\) count attempts passing both. We recover the integers by retaining each \(k\) for which \(100k/n\) rounds to the printed percentage at one decimal place. We require \(J\leq\min(D,M)\) and \(D+M-J\leq n\). Under complete, equally weighted attempts, each of the eight overall and 24 group rows has one solution. The group counts sum to the overall counts in each configuration. Even at the largest denominator of 270, adjacent counts differ by more than 0.37 percentage points. A printed tenth of a point can therefore admit at most one integer.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Group & Problems & Attempts & \(D\) & \(M\) & \(J\) & \(R=M-J\) & \(R/M\)\\
+\midrule
+Ported & 34 & 816 & 505 & 536 & 393 & 143 & 26.7\%\\
+Similar & 43 & 1,032 & 636 & 677 & 522 & 155 & 22.9\%\\
+New & 13 & 312 & 90 & 135 & 63 & 72 & 53.3\%\\
+\midrule
+All & 90 & 2,160 & 1,231 & 1,348 & 978 & 370 & 27.4\%\\
+\bottomrule
+\end{tabular*}
+\caption{Counts reconstructed from Tables 3 and 4 of \citet{clark}. Ported problems come from AIOpsLab or ITBench. Similar problems share their failure patterns. New denotes the authors' remaining category. Shares pool counts before division.}
+\label{tab:counts}
+\end{table}
+
+For clean Codex on \nc{}, the rates of 25.6\%, 41.0\% and 15.4\% imply \(D=10\), \(M=16\) and \(J=6\) out of 39. Of the 29 attempts with a failed diagnosis, ten passed mitigation. Among the 16 that passed mitigation, the same ten give \(10/16=62.5\%\). The two questions share a numerator.

@@ -1,0 +1,22 @@
+\section{Introduction}
+Without added noise, Codex with GPT-5.4 passed the mitigation check 16 times on the 13 problems that \citet{clark} classify as new. Six of those attempts also passed diagnosis. Each of two hotel application problems had three attempts, and all six passed both checks. That leaves ten passing mitigations on the other eleven problems. Every one of those ten came with a failed diagnosis.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Codex, no added noise & Attempts & Both pass & Mitigation only & Mitigation passes\\
+\midrule
+Two image faults & 6 & 6 & 0 & 6\\
+Other eleven & 33 & 0 & 10 & 10\\
+\midrule
+All thirteen & 39 & 6 & 10 & 16\\
+\bottomrule
+\end{tabular*}
+\caption{One configuration with an exact allocation. Mitigation only means the submitted diagnosis failed. The first two rows follow from \pap{8}{Table 4} and \pap{24}{Figure 7} of \citet{clark}.}
+\label{tab:start}
+\end{table}
+
+Can the next engineer rely on an agent's initial diagnosis after service recovers? Table~\ref{tab:start} shows how much the recorded answer depends on which problems that agent faced. Other configurations leave more than one allocation possible. We ask whether any could erase the difference.
+
+We use eight configurations to bound the difference, then examine the grading code and two later systems. The order in which an agent submits answers can obscure an earlier attempt to change the service.

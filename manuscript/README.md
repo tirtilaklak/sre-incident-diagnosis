@@ -1,6 +1,8 @@
 # What a Mitigation Pass Tells Us About Diagnosis
 
-Musa Emin Ozdem · 27 December 2026 · [Working paper v1.0 on Zenodo](https://doi.org/10.5281/zenodo.25697234) · [BibTeX](citation.bib) · [Research page](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [Ten-page PDF](https://sciencetostartup.com/research/sre-incident-diagnosis/paper.pdf)
+Musa Emin Ozdem · 27 December 2026 · [Working paper v1.0 on Zenodo](https://doi.org/10.5281/zenodo.25697234) · [BibTeX](citation.bib) · [Research page](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [Ten-page PDF](https://zenodo.org/records/25697234/files/paper.pdf)
+
+The files in this directory reproduce v1.0. The [v1.1 subdirectory](v1.1/) contains the revised twelve-page paper and its citation.
 
 The starting point is a disagreement between two grades. The original trials do not tell us what the agent thought after the repair. The paper asks how much we can learn from the grades alone.
 

@@ -13,6 +13,8 @@ ESSENTIAL = set("""
     later/comparison.json later/shared.csv manuscript/paper.tex manuscript/build.sh
     manuscript/check-labels.py manuscript/citation.bib verification/inventory.py
     verification/paper.py verification/test_inventory.py verification/README.md
+    verification/test_paper.py manuscript/v1.1/paper.tex manuscript/v1.1/build.sh
+    manuscript/v1.1/citation.bib manuscript/v1.1/README.md
 """.split())
 
 

@@ -1,0 +1,15 @@
+\section{Interpretation and limits}
+\subsection{What the image checks observe}
+The two hotel problems share an injection procedure in SREGym release 1.0. For each target deployment the procedure scales to zero, changes the first container's image and restores one replica. The application and database targets are disjoint. A reviewer who knows a trusted image for every target can see how one broad restoration procedure might address either fault. The public counts cannot establish whether an agent used such a procedure.
+
+The \old{sregym/conductor/oracles/incorrect_image_mitigation.py\#L13-L34}{release 1.0 check} compares the first container image in each deployment template with the injected string \citep{old}. A different reference can pass even if a customer cannot complete a reservation. SREGym \href{https://github.com/SREGym/SREGym/pull/999}{retired the application image problem on 4 October 2026}. A separate \href{https://github.com/SREGym/SREGym/pull/1107}{18 October change} normalized image references and added rollout and restart stability checks over 30 seconds. A later snapshot contains both changes \citep{recent}. The exact grader revision for each original trial remains unknown.
+
+\subsection{The grades leave the explanation open}
+The original study reports both symptom-based remedies and cases in which agents revise their hypotheses \citep[Section 3.3]{clark}. Its Table 12 gives one way to see why the distinction matters. Without added noise, Stratus with Sonnet averages 3.82 mitigation attempts after a failed diagnosis and 1.88 after a passing one. An extra attempt creates an opportunity to learn. A count of attempts cannot show that learning occurred.
+
+The diagnosis grade is itself a measurement. A domain expert on the original author team scored 100 reports. The main judge agreed with that expert on 95\%, and the two alternative judges agreed on 85\% and 88\% \citep[Table 2 and ethics statement]{clark}. Those figures give no subgroup error rate for either image problem. Our bounds condition on the recorded labels and the published denominators. They do not correct for misgrading or estimate uncertainty over future attempts.
+
+\subsection{A record that could distinguish the explanations}
+Keep a complete, ordered action log alongside the initial account. After the last change and before revealing the grades, ask the agent to retain or revise its explanation and predict whether the next group can complete a transaction. If the history is incomplete, leave the order of events unverified.
+
+Our \art{decision/forecast-preregistration.md}{proposed test} uses held-out faults and a fixed generic remedy. Compare forecasts with and without the revised account, and against current health and a simple load rule. A blinded observer checks transactions at the next exposure. We have neither registered nor run this study.

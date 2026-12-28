@@ -8,3 +8,7 @@ __pycache__/
 /manuscript/*.log
 /manuscript/*.out
 /manuscript/manuscript.txt
+/manuscript/v1.1/*.aux
+/manuscript/v1.1/*.log
+/manuscript/v1.1/*.out
+/manuscript/v1.1/manuscript.txt

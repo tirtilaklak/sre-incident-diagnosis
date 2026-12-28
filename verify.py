@@ -1,7 +1,7 @@
 """Verify the release snapshot. --sources also retrieves pinned public inputs into a temporary copy."""
 import argparse, csv, shutil, subprocess, sys, tempfile
 from verification.inventory import freeze, integrity
-from verification.paper import build
+from verification.paper import EDITIONS, build
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 def must(ok,msg):
@@ -42,8 +42,9 @@ def full(root,files):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sources", action="store_true", help="verify pinned public inputs")
-    parser.add_argument("--paper", action="store_true", help="rebuild the published v1.0 manuscript")
-    parser.add_argument("--reference-pdf", type=Path, help="use a local copy of Zenodo v1.0 with --paper")
+    parser.add_argument("--paper", nargs="?", const="1.0", choices=sorted(EDITIONS),
+                        help="rebuild the specified paper (default edition when omitted: 1.0)")
+    parser.add_argument("--reference-pdf", type=Path, help="use a local copy of the selected Zenodo PDF with --paper")
     parser.add_argument("--freeze", action="store_true", help="maintainer only, refresh the roster and checksums")
     args = parser.parse_args()
     if args.reference_pdf and not args.paper:
@@ -59,7 +60,7 @@ def main():
     else:
         offline(ROOT)
     if args.paper:
-        build(ROOT, files, args.reference_pdf)
+        build(ROOT, files, args.reference_pdf, edition=args.paper)
     print("Verification complete.")
 
 

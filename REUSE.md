@@ -2,7 +2,7 @@
 
 ## Paper
 
-The [Zenodo record](https://zenodo.org/records/25697234) labels the deposited paper [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Musa Emin Ozdem, give the [DOI](https://doi.org/10.5281/zenodo.25697234) and licence, and indicate changes. This description applies to the deposited work.
+Credit Musa Emin Ozdem and cite the DOI and licence for the edition you used. The Zenodo records for [v1.1](https://doi.org/10.5281/zenodo.25703136) and [v1.0](https://doi.org/10.5281/zenodo.25697234) identify the deposited papers as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Indicate any changes. This description applies to the deposited works.
 
 ## Software
 

@@ -1,0 +1,27 @@
+\section{Sharp bounds for any subset of problems}
+\subsection{Information in the margins}
+The accounting argument is a version of the method of bounds for inference from aggregate counts \citep{duncan}. With only \(D\) and \(M\), at most \(D\) passing mitigations can coincide with a passing diagnosis. At most \(n-D\) can coincide with a failed one. The number \(R\) passing mitigation alone must satisfy
+\begin{equation}
+\max(0,M-D)\ \leq\ R\ \leq\ \min(M,n-D).
+\label{eq:floor}
+\end{equation}
+Pooling the entire study first gives a lower bound of \(1{,}348-1{,}231=117\). Summing the lower bounds across configurations gives 134. Keeping the three groups separate within each configuration raises the floor to 152. A surplus of diagnoses on one set of problems cannot cover a shortage on another. The published joint rates fix \(R\) at 370 and make a finer question possible.
+
+\subsection{Adding the problem-level joint counts}
+Fix a configuration and a problem group. Figures 7 and 8 of \citet{clark} give the joint count \(j_i\) for problem \(i\), but neither separate count for that problem. Of its three attempts, \(3-j_i\) remain available for the other three outcomes. For a subset \(S\) of these problems, write
+\[
+J_S=\sum_{i\in S}j_i,\qquad A=3|S|-J_S,\qquad B=n-J-A.
+\]
+Here \(A\) counts available places inside \(S\) and \(B\) those outside. Let \(x\) count mitigation-only outcomes in \(S\).
+
+\paragraph{Proposition.} Given these counts, the possible values of \(x\) are exactly the integers in
+\begin{equation}
+\boxed{\max(0,R-B)\ \leq\ x\ \leq\ \min(R,A).}
+\label{eq:bound}
+\end{equation}
+\emph{Proof.} Both \(0\leq x\leq A\) and \(0\leq R-x\leq B\) are necessary. Conversely, choose any integer in the interval. Put \(x\) mitigation-only outcomes in available places inside \(S\) and \(R-x\) outside. This leaves \(n-J-R=n-M\) places. Since \(D+M-J\leq n\), they can hold all \(D-J\) diagnosis-only outcomes. The remaining attempts fail both checks. Every problem retains its original \(j_i\), which completes the construction. \hfill\(\square\)
+
+For disjoint rows we can choose these assignments separately. Both sums of endpoints are attainable, and advancing one row at a time reaches every intervening integer. This is a statement about feasible tables, independent of any sampling assumptions. The share \(x/(J_S+x)\) is nondecreasing wherever defined. If both counts are zero, the share is undefined.
+
+\subsection{When more information would narrow the bounds}
+Suppose the authors also released the number of passing diagnoses on each problem. A problem with \(d_i\) such passes could then hold at most \(3-d_i\) mitigation-only outcomes. Replacing \(3-j_i\) by \(3-d_i\) in both capacities would reserve the diagnosis-only outcomes where they actually occurred. The same proof applies. Releasing the mitigation count for each problem would go further. Subtracting its joint count would identify the allocation directly.
