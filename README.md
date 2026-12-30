@@ -2,6 +2,8 @@
 
 **Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · SRE and incident diagnosis · 27 December 2026
 
+**[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/incidents/)** What can an operator report? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
+
 An agent reports a cause. Its answer fails the diagnosis check. Later the mitigation passes. Did it correct its diagnosis, use a remedy that works for several causes, or leave service healthy only at the current load?
 
 The public results answer a narrower question. We can bound where those outcomes occurred, even without the original trial records.
@@ -91,3 +93,9 @@ If you operate a test cluster, try to break the equality in the [checkout exampl
 This is an exploratory, AI-assisted secondary analysis. OpenAI Codex and parallel AI agents extracted the public inputs, developed the bounds, examined code and trajectories, generated software and drafted explanations. Page 12 of v1.1 describes the use of AI. Both extraction methods use the same published figures. There has been no independent human replication or new agent evaluation. These results do not establish deployment safety or imply upstream acceptance.
 
 The original SREGym results belong to [Clark and colleagues](https://arxiv.org/abs/2605.07161v4). The later submission is credited separately above. This repository includes derived tables, source references, teaching examples and software. It omits the source PDFs, live incident logs, raw trajectories and credentials. Cite the [working paper](https://doi.org/10.5281/zenodo.25703136) using [BibTeX](manuscript/v1.1/citation.bib) or [CITATION.cff](CITATION.cff). If you use the software, record the commit and credit the underlying sources.
+
+## Source check · 30 December 2026
+
+The eight public rows imply 135 mitigation passes on the 13 new faults. Of these, 63 also passed diagnosis, leaving 72 mitigation passes without a recorded diagnosis pass.
+
+[Original source](https://arxiv.org/pdf/2605.07161v4#page=8) · [Check the calculation](https://sciencetostartup.com/research/tools/evidence/#sre-incident-diagnosis) · [Study plan](https://sciencetostartup.com/research/tools/participate/protocol/)
