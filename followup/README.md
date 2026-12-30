@@ -1,5 +1,7 @@
 # When can checkout reopen?
 
+**[30 December update](recount.md).** The SREGym team shared the original records. The other eleven problems accounted for 69 of 72 mitigation passes after an explicitly failed initial diagnosis. All eleven contributed. The updated count preserves repeated rows and timeout flags. The historical grader revision remains unconfirmed.
+
 **Synthetic incident.** A customer sees “payment failed” and tries again. The second attempt returns a receipt. The operator needs to know whether both attempts took payment. A healthy status endpoint cannot answer that question.
 
 Run these commands at the repository root with Python 3.9 or later. The first two show only what reached the operator by the specified second.

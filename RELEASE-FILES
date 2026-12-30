@@ -42,9 +42,12 @@ followup/cohort.csv
 followup/concentration.csv
 followup/historical.md
 followup/historical.py
+followup/recount.md
+followup/recount_split.py
 followup/study.py
 followup/table5.csv
 followup/test_historical.py
+followup/test_recount_split.py
 followup/test_study.py
 followup/timeline.csv
 later/README.md

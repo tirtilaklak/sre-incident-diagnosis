@@ -6,6 +6,8 @@ An agent reports a cause. Its answer fails the diagnosis check. Later the mitiga
 
 The public results answer a narrower question. We can bound where those outcomes occurred, even without the original trial records.
 
+**[30 December update](followup/recount.md).** The SREGym team shared the original records. The other eleven problems accounted for 69 of 72 mitigation passes after an explicitly failed initial diagnosis. All eleven contributed. The updated count preserves repeated rows and timeout flags. The historical grader revision remains unconfirmed.
+
 [Working paper v1.1 on Zenodo](https://doi.org/10.5281/zenodo.25703136) · [Research page and PDF](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [Source and checks for v1.1](manuscript/v1.1/) · [Interactive exercise](https://sciencetostartup.com/research/sre-incident-diagnosis/demo/) · [The next twenty customers](https://musaeminozdem.com/writing/the-next-twenty-customers)
 
 Musa Emin Ozdem reviewed the revised twelve-page paper. It checks all 78 fault pairs and asks whether the original pattern holds in two later submissions. The later submissions show a smaller share of failed initial diagnoses among passing mitigations. These comparisons cannot tell us why. The study has not been peer reviewed. The [first edition](https://doi.org/10.5281/zenodo.25697234) and its [source](manuscript/) remain available.

@@ -1,5 +1,7 @@
 # How many faults could account for the diagnosis gap?
 
+**[30 December update](recount.md).** The SREGym team shared the original records. The other eleven problems accounted for 69 of 72 mitigation passes after an explicitly failed initial diagnosis. All eleven contributed. The updated count preserves repeated rows and timeout flags. The historical grader revision remains unconfirmed.
+
 Across the 13 new SREGym problems, 72 attempts passed mitigation after a failed initial diagnosis. The [published counts](../bounds/README.md) put 64 to 72 of those attempts on the eleven problems outside the two hotel image faults.
 
 **At least six of the eleven had such a pass.** In the clean Claude Code configuration, 29 attempts passed mitigation and 11 passed both checks. All six attempts on the two image faults passed both. The other problems must therefore account for the entire difference of 18. With three attempts per problem, five could account for at most 15.
