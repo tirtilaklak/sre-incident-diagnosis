@@ -31,6 +31,10 @@ The simulated processor treats a repeated key as the same payment. Each test ord
 
 This exercise extends the [request-count example](../decision/) with a fictional payment ledger. No live processor, agent or operator took part. To test whether a revised diagnosis helps, give independent operators identical pre-replay telemetry and randomly show either account. Compare unsafe reopenings and unnecessary holds against the next controlled replay. If the revision fails to improve decisions, keep the interpretation limited to the benchmark. This example is ineligible for the separate [forecast study](../decision/forecast-preregistration.md).
 
+## How widely the original results were spread
+
+At least six of the eleven other faults had a mitigation pass after a failed diagnosis. The [historical analysis and count checks](historical.md) show why six is the smallest possible number and which seven cells would resolve the pooled count. This calculation uses the published figures and totals. The next comparison needs new observations.
+
 ## A fixed comparison for the next submission
 
 In the original [13-problem analysis](../bounds/), two hotel faults accounted for 39 of 63 joint passes. At least 64 of the 72 mitigation passes following a failed initial diagnosis fell on the other eleven. The pair was chosen after seeing those results.

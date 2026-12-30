@@ -34,6 +34,10 @@ Of the 13 problems that [SREGym v4, Table 4](https://arxiv.org/pdf/2605.07161v4#
 
 The endpoints are attainable under the published totals. They describe missing information in this dataset. There is no sampling confidence level attached. Across all 90 problems there are 370 such outcomes among 1,348 mitigation passes. The same problems repeat across agents and noise conditions.
 
+### How many of the eleven had at least one such pass?
+
+**At least six.** Without added noise, Claude Code alone accounts for 18 mitigation passes after a failed diagnosis. Both image faults already passed both checks on every attempt. With three attempts per problem, the other eleven need at least six problems to account for those 18 passes. [Checking all 2,048 subsets](followup/historical.md) shows that six can also account for the full 64–72 across all configurations. The published totals leave the actual set unknown.
+
 ### What keeping the configurations separate adds
 
 If we pool first, nine of the 72 split results can fall on the pair. The smallest difference in shares is 63/87 minus 9/48, or 53.66 percentage points. One configuration rules out the ninth result. The difference becomes 64/88 minus 8/47, or 55.71 points. The gain is 2.04 points using unrounded fractions. Much of the contrast follows from selecting the two highest joint counts. Across [all 78 pairs](bounds/results/pair_sensitivity.csv), the number for which the other eleven must have the higher share rises from eight to fifteen.

@@ -9,7 +9,7 @@ def must(ok,msg):
 def run(root,*args,output=None):
     subprocess.run([sys.executable,'-B',*args],cwd=root,check=True,stdout=output)
 def offline(root):
-    for cmd in [('manuscript/check-labels.py',),('recount/recount.py','--check'),('bounds/analyze.py',),('bounds/check_split.py',),('bounds/pair_sensitivity.py',),('later/comparison.py',),('decision/replay.py',),('followup/study.py',)]:
+    for cmd in [('manuscript/check-labels.py',),('recount/recount.py','--check'),('bounds/analyze.py',),('bounds/check_split.py',),('bounds/pair_sensitivity.py',),('later/comparison.py',),('decision/replay.py',),('followup/study.py',),('followup/historical.py',)]:
         run(root,*cmd)
     for folder in ['recount','bounds','decision','benchmark','oracles','later','replication','verification','followup']:
         run(root,'-m','unittest','discover','-v','-s',folder)
