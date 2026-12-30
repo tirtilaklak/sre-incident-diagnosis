@@ -2,6 +2,7 @@
 .github/workflows/check.yml
 .gitignore
 CITATION.cff
+LICENSE
 README.md
 RELEASE-FILES
 REUSE.md
@@ -36,6 +37,12 @@ decision/states.csv
 decision/test_replay.py
 demo/index.html
 docs/related-work.md
+followup/README.md
+followup/cohort.csv
+followup/study.py
+followup/table5.csv
+followup/test_study.py
+followup/timeline.csv
 later/README.md
 later/cases.csv
 later/comparison.json

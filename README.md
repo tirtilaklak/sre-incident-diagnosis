@@ -10,7 +10,17 @@ The public results answer a narrower question. We can bound where those outcomes
 
 Musa Emin Ozdem reviewed the revised twelve-page paper. It checks all 78 fault pairs and asks whether the original pattern holds in two later submissions. The later submissions show a smaller share of failed initial diagnoses among passing mitigations. These comparisons cannot tell us why. The study has not been peer reviewed. The [first edition](https://doi.org/10.5281/zenodo.25697234) and its [source](manuscript/) remain available.
 
-**[Analysis software v0.3.0](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.3.0)** · [Paper and software history](VERSIONS.md) · [Dataset](https://huggingface.co/datasets/muse26/sregym-mitigation-bounds) · [Reuse terms](REUSE.md) · [Source and build checks](#reproduce-the-findings)
+**[Analysis software v0.3.1](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.3.1)** · [Paper and software history](VERSIONS.md) · [Dataset](https://huggingface.co/datasets/muse26/sregym-mitigation-bounds) · [Reuse terms](REUSE.md) · [Source and build checks](#reproduce-the-findings)
+
+## What the operator knew before the replay
+
+[Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/the-next-twenty-customers)
+
+OpenAI Codex agents prepared the follow-up for Musa Emin Ozdem. It has not had independent human review. The linked paper records the original contributions.
+
+[Eight studies of agent evaluation](https://sciencetostartup.com/research/agent-evaluation/)
+
+[SWE-CI](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [SREGym](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [RSIBench](https://sciencetostartup.com/research/recursive-self-improvement/) · [Ramsey checkpoints](https://sciencetostartup.com/research/scientific-discovery/) · [WebArena-Pro](https://sciencetostartup.com/research/computer-use/) · [DuplexWorld-Omni](https://sciencetostartup.com/research/multimodal-agents/) · [DivEMT and QE4PE](https://sciencetostartup.com/research/economically-valuable-knowledge-work/) · [MMLU-Pro debate](https://sciencetostartup.com/research/multi-agent-calibration/)
 
 ## Two problems change the picture
 

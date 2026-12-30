@@ -1,0 +1,13 @@
+event_s,visible_s,kind,observation
+0,1,screen,Order A17 shows payment failed after a timeout.
+0,35,processor,Order A17 captured as C101.
+4,5,retry,The customer tries A17 again and receives a receipt.
+4,36,processor,Order A17 captured as C102.
+10,10,diagnosis,The first request timed out before capture.
+15,15,action,Pause new checkouts.
+30,30,health,The status endpoint responds with HTTP 200.
+40,40,revision,The retry created a second capture for the same order.
+45,45,decision,Hold. Test a retry on an isolated copy.
+50,60,replay,40 captures for 20 orders. Fail.
+70,70,action,Reuse one payment key per order across retries.
+80,90,replay,20 captures for 20 orders. Pass.

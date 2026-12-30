@@ -6,7 +6,7 @@ Credit Musa Emin Ozdem and cite the DOI and licence for the edition you used. Th
 
 ## Software
 
-This release does not grant an additional software licence. The public repository makes the code inspectable. Do not assume the paper’s licence covers reuse of the programs or the interactive exercise. For permissions beyond applicable law and the hosting platform’s terms, contact the author through [the study page](https://sciencetostartup.com/research/sre-incident-diagnosis/). See [GitHub’s licence guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+Musa Emin Ozdem releases the original software in this repository under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions of the software. The grant covers only original code. The paper and the data have separate terms.
 
 ## Derived tables and upstream evidence
 

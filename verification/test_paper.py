@@ -26,7 +26,7 @@ class EditionChecks(unittest.TestCase):
     def test_preferred_citation_points_to_the_revised_paper(self):
         current = EDITIONS["1.1"]
         software, citation = (ROOT / "CITATION.cff").read_text().split("preferred-citation:")
-        self.assertIn('version: "0.3.0"', software)
+        self.assertIn('version: "0.3.1"', software)
         self.assertIn('version: "1.1"', citation)
         self.assertIn(f'doi: "10.5281/zenodo.{current.record}"', citation)
         self.assertIn(f'url: "https://doi.org/10.5281/zenodo.{current.record}"', citation)

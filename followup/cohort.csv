@@ -1,0 +1,14 @@
+problem_id,group
+capacity_decrease_rpc_retry_storm,eleven
+faulty_image_correlated,pair
+gc_capacity_degradation,eleven
+kubelet_crash,eleven
+latent_sector_error,eleven
+operator_invalid_affinity_toleration,eleven
+operator_non_existent_storage,eleven
+operator_overload_replicas,eleven
+operator_security_context_fault,eleven
+operator_wrong_operator_image,eleven
+operator_wrong_update_strategy_fault,eleven
+silent_data_corruption,eleven
+update_incompatible_correlated,pair

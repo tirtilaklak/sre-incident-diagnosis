@@ -15,6 +15,7 @@ Page 10 of v1.0 points to an earlier, narrower set of files. The following links
 | [v0.2.0 · c838fc8](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/c838fc8a0ed83987e053c790b58b9df98f372121) | The manuscript source and the minimum of 27 changes in diagnosis labels. |
 | [v0.2.1 · 3722b52](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/3722b525fc98a543f18e3e6fe3c70a0d6844c4b2) | The revised title page and the hash for the ten-page paper, before DOI metadata. |
 | [a935715](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/a93571517a0a38e87ab6376c6d7390ce362fb532) | Added the Zenodo DOI to the repository. |
+| [v0.3.1](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.3.1) | Includes both paper sources and a synthetic checkout timeline. The original software is available under MIT. |
 | [v0.3.0](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.3.0) | The complete v1.0 source, paper citation, both figure readers, 720 cell comparisons, adverse tests and replay. Additional checks cover every pair and the same eleven identifiers in two later submissions. The v1.1 paper reports these comparisons. Its source was added after this software release. |
 
 ## Reading the correction
@@ -25,4 +26,4 @@ The application image problem was [retired on 4 October](https://github.com/SREG
 
 The reconstructed conditional fraction 164/196 rounds to 0.837. SREGym Table 5 prints 0.836. This open discrepancy has no role in the subset bounds. The two hotel faults were selected after inspection. The method is a partial identification calculation on recorded labels, with no new agent trials.
 
-Cite the DOI of the paper version you used. For the calculations, cite Musa Emin Ozdem, *SRE and incident diagnosis*, software v0.3.0 and the release commit. Give the relevant table and source cohort. [Reuse and source credits](REUSE.md)
+Cite the DOI of the paper version you used. For the calculations, cite Musa Emin Ozdem, *SRE and incident diagnosis*, the software version and the release commit. Give the relevant table and source cohort. [Reuse and source credits](REUSE.md)
