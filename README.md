@@ -16,6 +16,8 @@ Musa Emin Ozdem reviewed the revised twelve-page paper. It checks all 78 fault p
 
 **[Analysis software v0.3.1](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.3.1)** · [Paper and software history](VERSIONS.md) · [Dataset](https://huggingface.co/datasets/muse26/sregym-mitigation-bounds) · [Reuse terms](REUSE.md) · [Source and build checks](#reproduce-the-findings)
 
+**[New analysis · Could the mix of agents explain the SREGym gap?](followup/decision/README.md)** · [Reproduce offline](followup/decision/check.py)
+
 ## What the operator knew before the replay
 
 [Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/the-next-twenty-customers)

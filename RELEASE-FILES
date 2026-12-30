@@ -40,6 +40,9 @@ docs/related-work.md
 followup/README.md
 followup/cohort.csv
 followup/concentration.csv
+followup/decision/README.md
+followup/decision/bounds.json
+followup/decision/check.py
 followup/historical.md
 followup/historical.py
 followup/recount.md
