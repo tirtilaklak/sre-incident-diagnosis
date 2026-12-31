@@ -2,6 +2,8 @@
 
 **Musa Emin Ozdem** · [ORCID](https://orcid.org/0009-0002-9130-9101) · SRE and incident diagnosis · 27 December 2026
 
+[Read the paper](manuscript/v1.1/paper.pdf) · [NIH contributors to the paper](CREDITS.md)
+
 **[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/incidents/)** What can an operator report? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
 
 An agent reports a cause. Its answer fails the diagnosis check. Later the mitigation passes. Did it correct its diagnosis, use a remedy that works for several causes, or leave service healthy only at the current load?
@@ -12,7 +14,7 @@ The public results answer a narrower question. We can bound where those outcomes
 
 [Working paper v1.1 on Zenodo](https://doi.org/10.5281/zenodo.25703136) · [Research page and PDF](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [Source and checks for v1.1](manuscript/v1.1/) · [Interactive exercise](https://sciencetostartup.com/research/sre-incident-diagnosis/demo/) · [The next twenty customers](https://musaeminozdem.com/writing/the-next-twenty-customers)
 
-Musa Emin Ozdem reviewed the revised twelve-page paper. It checks all 78 fault pairs and asks whether the original pattern holds in two later submissions. The later submissions show a smaller share of failed initial diagnoses among passing mitigations. These comparisons cannot tell us why. The study has not been peer reviewed. The [first edition](https://doi.org/10.5281/zenodo.25697234) and its [source](manuscript/) remain available.
+Musa Emin Ozdem reviewed the revised paper. It checks all 78 fault pairs and asks whether the original pattern holds in two later submissions. The later submissions show a smaller share of failed initial diagnoses among passing mitigations. These comparisons cannot tell us why. The study has not been peer reviewed. The [first edition](https://doi.org/10.5281/zenodo.25697234) and its [source](manuscript/) remain available.
 
 **[Analysis software v0.3.1](https://github.com/tirtilaklak/sre-incident-diagnosis/releases/tag/v0.3.1)** · [Paper and software history](VERSIONS.md) · [Dataset](https://huggingface.co/datasets/muse26/sregym-mitigation-bounds) · [Reuse terms](REUSE.md) · [Source and build checks](#reproduce-the-findings)
 
@@ -69,7 +71,7 @@ python3 -B verify.py --sources
 python3 -B verify.py --paper 1.1
 ```
 
-The paper check needs Tectonic and a TeX bundle. It rebuilds [v1.1](manuscript/v1.1/README.md) and compares the extracted text and all twelve rendered pages with the archived PDF. The original command, `python3 -B verify.py --paper`, still checks the ten-page [v1.0](manuscript/README.md). The [analysis snapshot](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/06e3b0d9ce57fed551535dd7cdca1867de5f24d0) predates the v1.1 manuscript. Use this checkout for the new edition.
+The paper check needs Tectonic and a TeX bundle. It rebuilds [v1.1](manuscript/v1.1/README.md) and compares the extracted text and all fifteen rendered pages with the archived PDF. The original command, `python3 -B verify.py --paper`, still checks the ten-page [v1.0](manuscript/README.md). The [analysis snapshot](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/06e3b0d9ce57fed551535dd7cdca1867de5f24d0) predates the v1.1 manuscript. Use this checkout for the new edition.
 
 | Question | Evidence and code |
 |---|---|

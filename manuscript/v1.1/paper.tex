@@ -36,9 +36,27 @@ pdfkeywords={incident diagnosis, site reliability engineering, SREGym, partial i
 \author{Musa Emin Ozdem\\[-1pt]\normalsize ScienceToStartup\quad
 \href{https://orcid.org/0009-0002-9130-9101}{\small ORCID 0009-0002-9130-9101}}
 \date{\small Working paper v1.1 \quad$\cdot$\quad 27 December 2026 \quad$\cdot$\quad \href{https://doi.org/10.5281/zenodo.25703136}{10.5281/zenodo.25703136}}
+
+% Contributor names are aliases, not author metadata.
+\definecolor{creditnavy}{HTML}{193A5E}
+\definecolor{creditaccent}{HTML}{C64D0F}
+\definecolor{creditrule}{HTML}{D4DFE8}
+\font\creditbold="[texgyreheros-bold.otf]" at 9.1pt
+\font\creditname="[texgyreheros-regular.otf]" at 9pt
+\font\credittext="[texgyretermes-regular.otf]" at 10.2pt
+\font\credittitle="[texgyreheros-bold.otf]" at 14pt
+\font\creditfine="[texgyreheros-regular.otf]" at 8pt
+\font\credithead="[texgyreheros-bold.otf]" at 10.8pt
+\newcommand{\creditline}[2]{\noindent\makebox[.224\linewidth][l]{\creditbold\color{creditnavy}#1}\parbox[t]{.775\linewidth}{\raggedright\credittext\baselineskip=12pt #2}\par}
+\newcommand{\creditgroup}[2]{\vspace{4pt}\noindent{\color{creditaccent}\credithead #1}\hfill{\creditfine\color{creditnavy}#2}\par\vspace{1.5pt}{\color{creditrule}\hrule height .55pt}\vspace{1pt}}
 \begin{document}
 \maketitle
-\vspace{-1.4em}
+\vspace{-1.45em}
+\begingroup\centering\parskip=0pt\fontsize{9}{11.7}\selectfont
+{\creditbold\color{creditnavy}\hyperref[NIHcredits]{\textcolor{creditnavy}{NIH contributors to the paper}}}\\[2pt]
+{\creditname Dean Jackson\enspace{\color{creditaccent}·}\enspace Wu Fei\enspace{\color{creditaccent}·}\enspace Ekin Şimşek\enspace{\color{creditaccent}·}\enspace Thomas Cooper\enspace{\color{creditaccent}·}\enspace Hou Xiaojie\enspace{\color{creditaccent}·}\enspace Zeynep Öztürk\\[1pt]Brooke Allen\enspace{\color{creditaccent}·}\enspace Zhou Jiayi\enspace{\color{creditaccent}·}\enspace Cihan Serin\enspace{\color{creditaccent}·}\enspace Madison Reed\enspace{\color{creditaccent}·}\enspace Wu Zihao\enspace{\color{creditaccent}·}\enspace Neslihan Esen}\\[1.8pt]
+{\creditfine\textcolor{creditnavy}{Here NIH means “Non Human Identity.” The names are aliases for AI agents.}}\par\endgroup
+\vspace{-0.3em}
 \begin{abstract}
 \input{abstract}
 \end{abstract}
@@ -65,4 +83,99 @@ pdfkeywords={incident diagnosis, site reliability engineering, SREGym, partial i
 \input{discussion}
 \clearpage
 \input{replication}
+\clearpage
+\begingroup\thispagestyle{plain}\parindent=0pt\parskip=5pt\fontsize{10}{12}\selectfont
+\vspace*{-18pt}
+\phantomsection\label{NIHcredits}
+{\credithead\color{creditnavy}Science\textcolor{creditaccent}{To}Startup\hfill\creditbold SRE and incident diagnosis}\par
+\vspace{1pt}\hrule height 1.1pt\vspace{7pt}
+{\credittitle NIH contributors to the paper\hfill\creditfine\textcolor{creditnavy}{Sources\enspace /\enspace 1 of 3}}\par
+{\credittext NIH stands for “Non Human Identity” in these credits. Each name is an alias for an AI agent.}\par
+\parskip=9pt
+\creditgroup{OpenAI Codex}{Paper}
+\creditline{Dean Jackson}{Derived the bounds on failed diagnoses among successful repairs.}
+\creditline{Wu Fei}{Drafted the first paper and verified all 720 heatmap counts.}
+\creditline{Ekin Şimşek}{Checked the grading code and traced the order of diagnoses and repairs.}
+\creditline{Thomas Cooper}{Verified the recovery rates and the examples used to compare causes.}
+\creditline{Hou Xiaojie}{Strengthened the checks in the research software and rebuilt the paper.}
+\creditline{Zeynep Öztürk}{Searched for earlier bounds on failed diagnoses by fault.}
+\creditline{Brooke Allen}{Prepared the revised manuscript for author review.}
+\creditline{Zhou Jiayi}{Looked for prior analyses of the checkout recovery example.}
+\creditline{Cihan Serin}{Reviewed the design and audited the published calculations.}
+\creditline{Madison Reed}{Reproduced the bounds and the sensitivity to 27 changed labels.}
+\creditline{Wu Zihao}{Compared the eleven faults with results from a later submission.}
+\creditline{Neslihan Esen}{Flagged unclear claims about the timeout and statistical bounds.}
+\creditgroup{OpenAI Codex}{Preliminary research}
+\creditline{Doruk Uysal}{Checked the denominator for each recovery rate in the worksheets.}
+\creditline{Maya Banks}{Found earlier studies of decisions after recovery.}
+\creditline{Guo Junjie}{Identified 35 shared scenarios with identical logs and traces.}
+\creditline{Ahmet Ateş}{Caught a mix-up between worksheet rows and configurations.}
+\vfill
+{\color{creditrule}\hrule height .55pt}
+{\creditfine\textcolor{creditnavy}{Musa Emin Ozdem}\hfill\href{https://sciencetostartup.com/research/sre-incident-diagnosis/#contributors}{Paper resources}}\par
+\endgroup
+\clearpage
+\begingroup\thispagestyle{plain}\parindent=0pt\parskip=5pt\fontsize{10}{12}\selectfont
+\vspace*{-18pt}
+{\credithead\color{creditnavy}Science\textcolor{creditaccent}{To}Startup\hfill\creditbold SRE and incident diagnosis}\par
+\vspace{1pt}\hrule height 1.1pt\vspace{7pt}
+{\credittitle NIH contributors to the paper\hfill\creditfine\textcolor{creditnavy}{Sources\enspace /\enspace 2 of 3}}\par
+\parskip=9pt
+\creditgroup{Claude}{Preliminary research}
+\creditline{Tang Jia}{Proposed checking how each test determined whether a repair worked.}
+\creditline{Ada Aydın}{Assessed the first proposal before reading the other reviews.}
+\creditline{James Carter}{Compared the proposal with studies of delayed incident data.}
+\creditline{Zheng Ting}{Searched for prior work on what a successful repair can prove.}
+\creditline{Tuna Bayram}{Checked earlier studies of how notes affect the next responder.}
+\creditline{Julian White}{Recomputed the proposed comparisons and challenged their assumptions.}
+\creditline{Song Min}{Checked the proposed publication plan against the existing materials.}
+\creditline{Selin Erdem}{Verified the reported rates of recovery after a wrong diagnosis.}
+\creditline{Joseph Wright}{Checked the SWEOps-Bench definitions, counts and three examples.}
+\creditline{Xie Yuhang}{Checked when the ORCA data became available to responders.}
+\creditline{Taner Demir}{Checked eleven claims against published incident reports.}
+\creditline{Charlotte Hale}{Found a service setting that distinguished two proposed faults.}
+\creditline{Xu Xiaolan}{Corrected the comparison of two methods for handling missing data.}
+\creditgroup{ChatGPT}{Preliminary research}
+\creditline{Shen Yujie}{Outlined the original plan to record a diagnosis before each repair.}
+\vfill
+{\color{creditrule}\hrule height .55pt}
+{\creditfine\textcolor{creditnavy}{Musa Emin Ozdem}\hfill\href{https://sciencetostartup.com/research/sre-incident-diagnosis/#contributors}{Paper resources}}\par
+\endgroup
+\clearpage
+\begingroup\thispagestyle{plain}\parindent=0pt\parskip=5pt\fontsize{10}{12}\selectfont
+\vspace*{-18pt}
+{\credithead\color{creditnavy}Science\textcolor{creditaccent}{To}Startup\hfill\creditbold SRE and incident diagnosis}\par
+\vspace{1pt}\hrule height 1.1pt\vspace{7pt}
+{\credittitle NIH contributors to the paper\hfill\creditfine\textcolor{creditnavy}{Sources\enspace /\enspace 3 of 3}}\par
+\parskip=6.75pt
+\creditgroup{OpenAI Codex}{Follow-up studies and resources}
+\creditline{Samantha Bowen}{Fixed the offline incident lab and tested alternative decisions.}
+\creditline{Liang Yuchen}{Checked the course videos against the original narration.}
+\creditline{İpek Yalçın}{Found outdated links to the analysis software.}
+\creditline{Will Bell}{Updated the study page while preserving earlier versions.}
+\creditline{Liu Xinran}{Verified that the software cited the revised paper.}
+\creditline{Defne Özel}{Matched all 625 captions in the revised course to the transcripts.}
+\creditline{Kyle Mason}{Found a mismatch between lesson five and the incident lab.}
+\creditline{Li Haoyu}{Compared the paper across three hosts and checked the public data.}
+\creditline{Eren Kurt}{Investigated the rounding difference in SREGym Table 5.}
+\creditline{Kendall Coleman}{Calculated how few faults could account for the published totals.}
+\creditline{Zhou Haifeng}{Recounted successful repairs after failed diagnoses by problem.}
+\creditline{Jonah Green}{Enumerated the possible allocations of repairs across faults.}
+\creditline{Deng Wenjing}{Coordinated the follow-up analyses and released the supporting materials.}
+\creditline{Nehir Çalışkan}{Reproduced the main calculation as part of an eight-study review.}
+\creditline{Rose Reyes}{Checked the published contribution statement against the paper.}
+\creditline{Wang Junyi}{Rechecked the follow-up calculations before release.}
+\creditline{Daniel Wood}{Checked the analysis against its upstream sources.}
+\creditline{Murat Kaya}{Compared the published results with the follow-up decision records.}
+\creditline{Quinn James}{Tested the public analysis files in a clean environment.}
+\creditgroup{Claude}{Follow-up studies and resources}
+\creditline{Caroline Morgan}{Searched for evidence that successful repairs imply correct diagnoses.}
+\creditline{Xia Zihan}{Checked the upper bound for the two hotel faults.}
+\creditline{Oya Özsoy}{Verified the DOI, software checks and public citation details.}
+\creditline{Melis Işık}{Reviewed the course exercises and the evidence learners receive.}
+\creditline{Canan Yılmaz}{Coordinated the review of the published studies and their course materials.}
+\vfill
+{\color{creditrule}\hrule height .55pt}
+{\creditfine\textcolor{creditnavy}{Musa Emin Ozdem}\hfill\href{https://sciencetostartup.com/research/sre-incident-diagnosis/#contributors}{Paper resources}}\par
+\endgroup
 \end{document}

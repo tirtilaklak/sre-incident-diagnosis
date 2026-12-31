@@ -4,7 +4,7 @@ Musa Emin Ozdem · ScienceToStartup · 27 December 2026 · [Working paper v1.1](
 
 How much of the gap between two hotel faults and the other eleven comes from the pair we selected? Working with each configuration separately raises the minimum gap by 2.04 percentage points. [The comparison across 78 pairs](../../bounds/results/pair_sensitivity.csv) shows where those constraints change which group must have the higher share.
 
-The twelve-page revision also checks two later submissions. [The recorded outcomes](../../later/shared.csv) and [the limits under missing or rounded observations](../../later/comparison.json) answer different questions. They cannot identify what caused a change across systems. Musa Emin Ozdem reviewed this secondary analysis. Page 12 describes AI assistance. The paper has not been peer reviewed.
+The fifteen-page revision also checks two later submissions. [The recorded outcomes](../../later/shared.csv) and [the limits under missing or rounded observations](../../later/comparison.json) answer different questions. They cannot identify what caused a change across systems. Musa Emin Ozdem reviewed this secondary analysis. Page 12 describes AI assistance. The paper has not been peer reviewed.
 
 ## Check this edition
 
@@ -14,7 +14,7 @@ Run the following from this checkout’s root with Python 3.9 or newer, curl, Po
 python3 -B verify.py --paper 1.1
 ```
 
-The verifier checks the SHA-256 of the archived PDF, rebuilds the TeX in an empty directory and compares the extracted text and all twelve pages rendered at 120 dpi. To use a saved copy of the archived file, append `--reference-pdf /path/to/paper.pdf`. The published SHA-256 is `12776bcd0746ced01cb0d233b5606e291208af426a40d5268a9df4018d46829b`. Build timestamps can change the hash of a recompiled PDF.
+The verifier checks the SHA-256 of the archived PDF, rebuilds the TeX in an empty directory and compares the extracted text and all fifteen pages rendered at 120 dpi. To use a saved copy of the archived file, append `--reference-pdf /path/to/paper.pdf`. The published SHA-256 is `3148bef79afbdc92ded1f7bf07f0bbf9e4990be670c3215e947bd62467b9ac0f`. Build timestamps can change the hash of a recompiled PDF.
 
 To typeset the paper alone, run `sh build.sh` in this folder. It writes `paper.pdf` and `manuscript.txt`. Tectonic may download a TeX bundle on first use.
 

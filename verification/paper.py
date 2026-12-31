@@ -20,7 +20,7 @@ EDITIONS = {
     "1.0": Edition("manuscript", "25697234",
                    "2d7fc2a13a85134a30bcb77b320fb55f25a915c87314bcf2bbae8589a8947b6d", 10),
     "1.1": Edition("manuscript/v1.1", "25703136",
-                   "12776bcd0746ced01cb0d233b5606e291208af426a40d5268a9df4018d46829b", 12),
+                   "3148bef79afbdc92ded1f7bf07f0bbf9e4990be670c3215e947bd62467b9ac0f", 15),
 }
 
 

@@ -2,6 +2,7 @@
 .github/workflows/check.yml
 .gitignore
 CITATION.cff
+CREDITS.md
 LICENSE
 README.md
 RELEASE-FILES
@@ -90,6 +91,7 @@ manuscript/v1.1/faults.tex
 manuscript/v1.1/later-results.tex
 manuscript/v1.1/opening.tex
 manuscript/v1.1/operations.tex
+manuscript/v1.1/paper.pdf
 manuscript/v1.1/paper.tex
 manuscript/v1.1/proof.tex
 manuscript/v1.1/replication.tex

@@ -40,6 +40,6 @@ class EditionChecks(unittest.TestCase):
 
     def test_truncated_revision_fails_before_rendering(self):
         with patch("paper.subprocess.check_output", return_value=b"Pages: 10\n") as process:
-            with self.assertRaisesRegex(ValueError, "Expected 12 pages"):
+            with self.assertRaisesRegex(ValueError, "Expected 15 pages"):
                 list(pages(Path("paper.pdf"), EDITIONS["1.1"].page_count))
             process.assert_called_once()

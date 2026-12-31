@@ -4,7 +4,7 @@ ScienceToStartup published Musa Emin Ozdem’s [What a Mitigation Pass Tells Us 
 
 | Paper · 27 December 2026 | What to check |
 |---|---|
-| [v1.1](https://doi.org/10.5281/zenodo.25703136) · [source](manuscript/v1.1/) · [BibTeX](manuscript/v1.1/citation.bib) | Twelve pages. The revision checks all 78 pairs and compares the same eleven fault identifiers across submissions. Page 12 cites the [v0.3.0 analysis](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/06e3b0d9ce57fed551535dd7cdca1867de5f24d0). Run `python3 -B verify.py --paper 1.1` in this checkout. |
+| [v1.1](https://doi.org/10.5281/zenodo.25703136) · [source](manuscript/v1.1/) · [BibTeX](manuscript/v1.1/citation.bib) | Fifteen pages, including three pages of contributor credits. The revision checks all 78 pairs and compares the same eleven fault identifiers across submissions. Page 12 cites the [v0.3.0 analysis](https://github.com/tirtilaklak/sre-incident-diagnosis/tree/06e3b0d9ce57fed551535dd7cdca1867de5f24d0). Run `python3 -B verify.py --paper 1.1` in this checkout. |
 | [v1.0](https://doi.org/10.5281/zenodo.25697234) · [source](manuscript/) · [BibTeX](manuscript/citation.bib) | Ten pages. The original paper gives the bounds, sensitivity to diagnosis grades and the checkout exercise. Run `python3 -B verify.py --paper`. |
 
 Page 10 of v1.0 points to an earlier, narrower set of files. The following links distinguish the snapshots. The historical tags and the ten-page paper are unchanged.
