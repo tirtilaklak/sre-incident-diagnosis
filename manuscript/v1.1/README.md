@@ -14,7 +14,7 @@ Run the following from this checkout’s root with Python 3.9 or newer, curl, Po
 python3 -B verify.py --paper 1.1
 ```
 
-The verifier checks the SHA-256 of the archived PDF, rebuilds the TeX in an empty directory and compares the extracted text and all fifteen pages rendered at 120 dpi. To use a saved copy of the archived file, append `--reference-pdf /path/to/paper.pdf`. The published SHA-256 is `3148bef79afbdc92ded1f7bf07f0bbf9e4990be670c3215e947bd62467b9ac0f`. Build timestamps can change the hash of a recompiled PDF.
+The verifier checks the SHA-256 of the archived PDF, rebuilds the TeX in an empty directory and compares the extracted text and all fifteen pages rendered at 120 dpi. To use a saved copy of the archived file, append `--reference-pdf /path/to/paper.pdf`. The published SHA-256 is `11b1cf2d7ec80e9b20abec0337041c073a68bb38ec65e94ec04748ad9a582f7b`. Build timestamps can change the hash of a recompiled PDF.
 
 To typeset the paper alone, run `sh build.sh` in this folder. It writes `paper.pdf` and `manuscript.txt`. Tectonic may download a TeX bundle on first use.
 
