@@ -8,6 +8,8 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 from diagnosis import N, TABLE, BITS, possibilities, disagreements
 
+if sum(1 for counts in product((0, 1), repeat=6) for _ in possibilities(counts)) != 8:
+    raise ValueError("One-count perturbation at zero")
 hist, = possibilities(tuple(disagreements()))
 # A bit is disagreement with the expert. Each assignment below counts
 # how many expert passes fell in each cell, without reconstructing records.

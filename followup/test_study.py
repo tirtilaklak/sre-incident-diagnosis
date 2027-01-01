@@ -11,6 +11,14 @@ def fixture():
 
 
 class Checks(unittest.TestCase):
+    def test_duplicate_header(self):
+        import io
+        header = "configuration,commit,noise,problem_id,attempt,initial_diagnosis,mitigation"
+        self.assertEqual(list(study.parse_attempts(io.StringIO(header + "\n"))), [])
+        for text in (header+",initial_diagnosis",header+"\n1,2,3,4,5,6,7,8"):
+            with self.assertRaises(ValueError):
+                list(study.parse_attempts(io.StringIO(text)))
+
     def test_visibility(self):
         events = list(study.timeline())
         self.assertTrue(all(0 <= e[0] <= e[1] for e in events))

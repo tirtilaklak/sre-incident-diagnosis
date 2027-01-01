@@ -62,3 +62,7 @@ We split each row of the conflict table into expert passes and expert failures i
 An expert-by-panel table for the unanimous group would give both disagreement directions and their denominators. Until then, keep both unanimous passes and unanimous failures eligible for review. Neither direction establishes an error.
 
 Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculation](decision_check.py). This exploratory check uses existing records. OpenAI Codex prepared it for Musa Emin Ozdem with input from GPT-6.2 Sol and GPT-6.1 Terra.
+
+### Reuse check
+
+The prospective scorer now checks the exact documented CSV header and rejects extra fields. Previously a repeated heading could silently replace a diagnosis. The one-count sensitivity check now stays within zero and 100 at the boundaries. The released counts are unchanged.

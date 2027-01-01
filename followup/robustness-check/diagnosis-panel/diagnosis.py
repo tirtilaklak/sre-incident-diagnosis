@@ -105,7 +105,7 @@ def compute():
     hist, = candidates
     if not matches_kappas(hist):
         raise RuntimeError("Check transcription and definition of Cohen kappa")
-    stress = [measures(v) for ds in product(*(range(d-1,d+2) for d in dist))
+    stress = [measures(v) for ds in product(*(range(max(0,d-1),min(N,d+1)+1) for d in dist))
               for v in possibilities(ds)]
     def span(values):
         return [min(values),max(values)]

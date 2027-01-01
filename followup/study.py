@@ -38,6 +38,15 @@ def cohort():
     return groups
 
 
+def parse_attempts(file):
+    reader = csv.DictReader(file)
+    required = "configuration commit noise problem_id attempt initial_diagnosis mitigation".split()
+    require(reader.fieldnames == required, "Unexpected or duplicate header")
+    for row in reader:
+        require(None not in row and None not in row.values(), "Unexpected record width")
+        yield row
+
+
 def score(rows):
     """Require all scheduled attempts in one clean configuration."""
     groups = cohort()
@@ -143,7 +152,7 @@ def main():
         return
     if args.score:
         with args.score.open(encoding="utf-8", newline="") as file:
-            counts, gap = score(csv.DictReader(file))
+            counts, gap = score(parse_attempts(file))
         for group, (x, n) in counts.items():
             print(group, f"{x}/{n}" if n else "undefined (no passing mitigations)")
         print("Difference in shares", gap if gap is not None else "undefined")
