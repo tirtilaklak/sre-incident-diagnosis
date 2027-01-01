@@ -6,6 +6,10 @@
 
 **[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/incidents/)** What can an operator report? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
 
+**[What would reviewing only the disputed grades miss?](followup/robustness-check/diagnosis-panel/)** In the source paper’s 100-report comparison, all three models agreed on four of the five reports where the default grade differed from the expert’s. The expert was a co-author. The published numbers do not tell us who was right.
+
+**[How uneven can fault sampling be?](followup/robustness-check/sampling.md)** When the most likely fault can occur 25% more often than the least likely one, the lower bound stays above half. Allow 50% more and it falls below half. This concerns sampling among eleven problems with a passing mitigation.
+
 **[What changes if each fault counts once?](followup/robustness-check/)** Draw one passing mitigation per fault across the eleven remaining faults. The expected share with a failed initial diagnosis lies between 53.95% and 80.22%. As few as three faults could individually exceed half.
 
 An agent reports a cause. Its answer fails the diagnosis check. Later the mitigation passes. Did it correct its diagnosis, use a remedy that works for several causes, or leave service healthy only at the current load?

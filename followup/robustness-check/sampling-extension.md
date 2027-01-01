@@ -1,0 +1,3 @@
+# A reader’s own ticket mix
+
+This addition follows the [ratio and transfer calculations](sampling.md). The exact threshold and the six-versus-five ticket example were already known. Before comparing the two designs, set three tickets on the six faults with the most joint passes and two on each remaining fault. Then try the same six-versus-five ticket counts with the extra attention on the six faults with the fewest joint passes. Break ties alphabetically. Verify the lower bounds with the setting-aware calculation and check both against the concentration profile. Accept nonnegative integer tickets with a positive total. The allocation is hypothetical and carries no causal interpretation.

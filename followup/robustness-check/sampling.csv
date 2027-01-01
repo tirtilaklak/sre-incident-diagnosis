@@ -1,0 +1,10 @@
+constraint,parameter_exact,floor_exact,floor_pct,strict_majority
+max_probability_ratio,1,7477/13860,53.94661,1
+max_probability_ratio,11/10,77437/147420,52.52815,1
+max_probability_ratio,5/4,6515/12852,50.69250,1
+max_probability_ratio,2605/1983,1/2,50.00000,0
+max_probability_ratio,3/2,16901/35280,47.90533,0
+max_probability_ratio,2,9349/21420,43.64613,0
+max_probability_ratio,3,5573/14490,38.46101,0
+mass_moved_from_uniform,547/11088,1/2,50.00000,0
+omit_one_zero_joint_fault,1,6217/12600,49.34127,0
