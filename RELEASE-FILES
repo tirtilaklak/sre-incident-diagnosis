@@ -53,6 +53,7 @@ followup/robustness-check/check.py
 followup/robustness-check/coverage.csv
 followup/robustness-check/coverage.py
 followup/robustness-check/diagnosis-panel/README.md
+followup/robustness-check/diagnosis-panel/decision_check.py
 followup/robustness-check/diagnosis-panel/diagnosis.py
 followup/robustness-check/diagnosis-panel/expected.json
 followup/robustness-check/diagnosis-panel/test_diagnosis.py

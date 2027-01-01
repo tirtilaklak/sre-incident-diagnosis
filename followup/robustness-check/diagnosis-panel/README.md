@@ -52,3 +52,13 @@ python3 -IB test_diagnosis.py -v
 The [expected output](expected.json) includes the six disagreement counts and the eight possible vote patterns. Each digit marks a conflict with the expert, in Sonnet, GPT, Kimi order. The tests enumerate all patterns a second way, including the stress test. To check the source bytes, download the [v4 PDF](https://arxiv.org/pdf/2605.07161v4) and run `python3 -IB diagnosis.py --source /path/to/paper.pdf`. The digest checks the version. Compare the six transcribed agreement and κ pairs in [diagnosis.py](diagnosis.py) with Table 2.
 
 OpenAI Codex prepared this secondary analysis and its tests for Musa Emin Ozdem. It uses public summary statistics only. No new reviewers took part.
+
+## Did the judges pass something the expert rejected?
+
+A team might want to audit unanimous passes first. The four unanimous disagreements do not tell us whether that would work. **Anywhere from zero to four could be unanimous passes that the expert rejected.** All five counts fit the published numbers.
+
+We split each row of the conflict table into expert passes and expert failures in every possible way. The starting histogram fixes the six agreements. For each split, we recomputed the four pass totals and tested whether all six κ values rounded to the published hundredths, using nearest rounding with half ties up. The numbers of compatible aggregate tables for zero through four unanimous passes opposed by the expert are 869, 939, 960, 939 and 869. The counts describe possibilities. They give no probabilities.
+
+An expert-by-panel table for the unanimous group would give both disagreement directions and their denominators. Until then, keep both unanimous passes and unanimous failures eligible for review. Neither direction establishes an error.
+
+Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculation](decision_check.py). This exploratory check uses existing records. OpenAI Codex prepared it for Musa Emin Ozdem with input from GPT-6.2 Sol and GPT-6.1 Terra.

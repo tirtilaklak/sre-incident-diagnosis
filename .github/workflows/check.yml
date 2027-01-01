@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Verify the decision comparison
+        run: python3 -IBO followup/robustness-check/diagnosis-panel/decision_check.py
       - name: Check the decision analysis
         run: python3 -B followup/decision/check.py
       - name: Verify robustness check
