@@ -50,6 +50,8 @@ followup/recount.md
 followup/recount_split.py
 followup/robustness-check/README.md
 followup/robustness-check/check.py
+followup/robustness-check/coverage.csv
+followup/robustness-check/coverage.py
 followup/robustness-check/method.md
 followup/robustness-check/plan.md
 followup/robustness-check/sensitivity.csv

@@ -1,0 +1,5 @@
+required_faults_with_split,floor_exact,floor_percent,guaranteed_above_half,sets_checked
+11,7477/13860,53.9466,1,1
+10,6931/13860,50.0072,1,9
+9,291/616,47.2403,0,36
+2,197/440,44.7727,0,1

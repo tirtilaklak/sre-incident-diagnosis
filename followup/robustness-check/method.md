@@ -31,3 +31,13 @@ For each synthetic example in [the code](check.py), send a setting’s split cou
 If only two faults had more splits than joint passes, those two could account for at most 39 splits. The rest could contribute at most 24, even giving them every joint pass. That makes 63, short of 69. The program checks examples with exactly three and exactly eleven strict majorities.
 
 The sensitivity analysis holds the original joint counts fixed. For each total from 60 through 69, the program checks that deleting counts from a feasible example attains the new lower bound. The calculation assumes nothing about which records carried flags. Extra restrictions on flag locations could rule out some deletions.
+
+## How much coverage does the bound need?
+
+This exploratory calculation was added on 1 January 2027 after the original analysis. Keep 69 splits and every joint count fixed. Two faults have no joint passes. Both need at least one split for a passing mitigation to exist. Each of the other nine can have zero splits without making its denominator zero.
+
+For a minimum coverage of ten faults, try each of the nine faults that could lack a split. For a minimum of nine, try each of the 36 possible pairs. A fault allowed zero can still have a positive count. For the weakest rule, require only that every denominator be positive. This leaves two mandatory faults.
+
+The calculation uses the subset argument above. Reserve one split for each mandatory fault. For every subset subtract its reserved count from its capacity. Bound the remaining extras by the smallest such limit over all supersets. The resulting limits increase weakly with inclusion. In each ordering, assign differences of successive limits as extras and add back the reserves. These artificial counts are nonnegative, respect every minimum and sum to 69. The prefix argument bounds every feasible vector by the convex hull of these assignments, even if an assignment violates some other constraint. Each share is concave wherever its denominator is positive. It therefore suffices to minimize over the assignments to get a lower bound.
+
+The program checks each minimum with a separate feasible example using the original eight settings and integer flow. Replacing each subset capacity with the largest capacity for its size alone gives the same minimum for coverage eleven and ten, but a strictly lower one for nine and two. Preserving fault identities matters for those last two cases. All examples are synthetic.

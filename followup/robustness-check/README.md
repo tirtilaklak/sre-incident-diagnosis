@@ -10,7 +10,7 @@ Can we say a majority of the faults had more passes after failed diagnoses than 
 
 ## When the conclusion changes
 
-The earlier analysis also counted identical rows once within each configuration and dropped timeout flags. This left 60 of the 69 cases on the eleven, with at least one per fault. The locations of the nine exclusions are unavailable from the published aggregates.
+Across all thirteen faults, **69 of 72** passes after failed diagnoses came from the eleven. Counting identical rows once within each configuration and dropping timeout flags changes that split to **60 of 63**. All eleven still contribute. The published aggregates do not locate the nine exclusions by fault or give a filtered count of all passing mitigations on the eleven. Keep the raw denominator of 93 with the raw numerator of 69.
 
 We tested how many exclusions would cost us the guarantee. Remove only passes after failed diagnoses, keeping at least one per fault. Hold every joint pass in place. Removing a joint pass too could only increase that fault’s share.
 
@@ -22,6 +22,14 @@ We tested how many exclusions would cost us the guarantee. Remove only passes af
 | 9 | 60 | 48.68% |
 
 Eight removals can take the mean below half. The threshold is an exploratory [sensitivity check](sensitivity.csv). We allow any locations consistent with the counts and coverage. We have no evidence that the actual exclusions put the mean below half.
+
+## What if one fault has no such pass?
+
+The [reported count](../recount.md) says all eleven faults had at least one passing mitigation after a failed initial diagnosis. How much does that detail matter? Keep the total of 69 fixed and require at least one passing mitigation of either kind on every fault.
+
+If only ten faults must have a pass after a failed diagnosis, the lowest possible average is **50.0072%**. That clears half by just 1/13,860. If only nine must have one, the floor falls to **47.2403%**. A public count of how many faults contributed would help a reviewer check this conclusion.
+
+This [separate sensitivity check](coverage.csv) changes one coverage assumption at a time. It does not delete any attempts or claim the reported coverage was wrong. [Derivation](method.md#how-much-coverage-does-the-bound-need) · [Run the check](coverage.py) with `python3.11 -IBO followup/robustness-check/coverage.py` from the repository root.
 
 ## What a reviewer can report
 
@@ -38,3 +46,5 @@ From the repository root, run `python3.11 -IBO followup/robustness-check/check.p
 [Local plan](plan.md) · [Proof and checks](method.md) · [Code](check.py) · [Working paper](https://doi.org/10.5281/zenodo.25703136)
 
 OpenAI Codex prepared and checked this analysis for Musa Emin Ozdem. The calculations have no independent human replication.
+
+*1 January 2027. GPT-6.2 Sol and GPT-6.1 Terra reviewed selected passages and calculations. These automated checks add no independent human observations.*
