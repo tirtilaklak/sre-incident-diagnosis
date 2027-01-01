@@ -19,6 +19,13 @@ class Checks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(study.parse_attempts(io.StringIO(text)))
 
+    def test_unclosed_grade(self):
+        import io, csv
+        header = "configuration,commit,noise,problem_id,attempt,initial_diagnosis,mitigation"
+        text = header + '\nexample,commit,0,problem,1,0,"1'
+        with self.assertRaises(csv.Error):
+            list(study.parse_attempts(io.StringIO(text)))
+
     def test_visibility(self):
         events = list(study.timeline())
         self.assertTrue(all(0 <= e[0] <= e[1] for e in events))

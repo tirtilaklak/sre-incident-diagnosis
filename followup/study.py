@@ -39,7 +39,7 @@ def cohort():
 
 
 def parse_attempts(file):
-    reader = csv.DictReader(file)
+    reader = csv.DictReader(file, strict=True)
     required = "configuration commit noise problem_id attempt initial_diagnosis mitigation".split()
     require(reader.fieldnames == required, "Unexpected or duplicate header")
     for row in reader:
